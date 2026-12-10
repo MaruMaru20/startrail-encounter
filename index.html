@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f86ac">
+  <meta name="description" content="踏入星遇的世界，展開奇幻旅程。">
+  <title>星遇｜進入世界</title>
+  <link rel="icon" href="img/favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="entrance-page" aria-label="星遇入口">
+    <!-- 背景原圖尺寸：1920 × 1408，使用 cover 等比裁切 -->
+    <div class="background-container" aria-hidden="true">
+      <img src="img/img_07399_.png" class="background-image" alt="" fetchpriority="high">
+    </div>
+
+    <!-- 純 JS Canvas 流星：生成於天空上方，且在 ball.png 下方 -->
+    <div id="meteor-layer" aria-hidden="true"></div>
+
+    <div class="pro-1" aria-hidden="true">
+      <img src="img/pro.png" class="pro-image user-drag" alt="" draggable="false">
+    </div>
+
+    <!-- ball.png 須是透明背景的前景疊圖，與 1920×1408 背景共用座標 -->
+    <div class="ball-foreground" aria-hidden="true">
+      <img src="img/ball.png" class="ball-layer" alt="" draggable="false">
+    </div>
+
+    <!-- 程式繪製的星空穿梭傳送層：置於所有入口美術上方 -->
+    <canvas id="warp-canvas" aria-hidden="true"></canvas>
+    <div id="warp-flash" aria-hidden="true"></div>
+
+    <!-- 舊版傳送素材仍保留路徑，但本試作不再觸發圖片傳送 -->
+    <div class="extra-background" aria-hidden="true">
+      <img id="add-image" src="img/img_07398_.png" class="additional-image" alt="">
+    </div>
+    <div class="par" aria-hidden="true">
+      <img id="par-image" src="img/par.png" class="par-image" alt="">
+    </div>
+
+    <button id="submitButton" class="enter-button user-drag" type="button" aria-label="進入星遇世界">
+      <img src="img/enter.png" alt="進入世界" draggable="false">
+    </button>
+
+    <audio id="player" controls preload="metadata" aria-label="背景音樂播放器">
+      <source src="music(original)/00.Escape from the world.mp3" type="audio/mpeg">
+      您的瀏覽器不支援音訊播放。
+    </audio>
+    <p id="entry-status" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

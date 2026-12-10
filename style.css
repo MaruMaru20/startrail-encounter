@@ -1,0 +1,237 @@
+/* 星遇｜入口頁全尺寸 RWD
+   原始美術基準：1920 × 1408。背景與 ball.png 必須以相同 cover 裁切。
+   PRO 與 BALL 分別套用 Mobile L/M/S 累加位移；一般尺寸 BALL 與背景絕對對齊。
+*/
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --edge: clamp(10px, 1.5vw, 30px);
+  --pro-width: clamp(250px, 26.0417vw, 500px); /* 500px 原始基準；最小 50% = 250px */
+  --pro-top: clamp(96px, calc(192px - 5vw), 176px); /* 視窗愈窄，距頂部愈遠：1920px=96px、768px=153.6px、320px=176px */
+  --enter-width: min(500px, 35vw);
+  --pro-shift-x: 0px;
+  --pro-shift-y: 0px;
+  --ball-shift-x: 0px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; min-height: 100%; }
+body { background: #4f86ac; overflow: hidden; }
+button { font: inherit; }
+.entrance-page {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* 舊版瀏覽器 fallback */
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #4f86ac;
+}
+/* 和流星 JS 共用 object-fit: cover，保證背景與透明前景不錯位。 */
+.background-container, .ball-foreground, .extra-background {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.background-container { z-index: 0; }
+.background-image, .ball-layer, .additional-image {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+/* 美術圖層由下往上：背景 0 < 流星 1 < BALL 3 < PRO 4。轉場與互動元件另外置頂。 */
+#meteor-layer {
+  position: absolute; inset: 0;
+  z-index: 1; overflow: hidden; pointer-events: none;
+  contain: layout paint;
+}
+.meteor-canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+/* BALL 容器固定填滿畫面，不再移動容器或圖片盒子。
+   以 object-position 在 cover 裁切範圍內平移「畫面內容」，
+   圖片始終填滿容器，避免左側露出直線空缺。 */
+.ball-foreground {
+  z-index: 3;
+  transform: none;
+  overflow: hidden;
+}
+.ball-layer {
+  transform: none;
+  object-fit: cover;
+  object-position: calc(50% + var(--ball-shift-x)) center;
+  /* 不使用 mask/opacity，避免人物透明、重影 */
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 1;
+}
+.ball-layer[hidden] { display: none; }
+
+/* PRO 文字圖：螢幕愈窄，top 留白愈大；圖片最低 250px。 */
+.pro-1 {
+  position: absolute;
+  top: calc(var(--safe-top) + var(--pro-top));
+  right: calc(var(--safe-right) + var(--edge));
+  left: auto; bottom: auto;
+  width: var(--pro-width);
+  min-width: 250px; /* 不允許縮小至原始 500px 的 50% 以下 */
+  max-width: none; /* 避免窄螢幕的 max-width 覆寫 250px 下限 */
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  /* 從原定位額外位移：手機向右上；1920px 以上向左 200px。 */
+  transform: translate3d(var(--pro-shift-x), var(--pro-shift-y), 0);
+}
+.pro-image { display: block; width: 100%; height: auto; object-fit: contain; }
+.user-drag { -webkit-user-drag: none; user-select: none; }
+
+.extra-background, .par { visibility: hidden; opacity: 0; }
+.extra-background { z-index: 5; }
+.par { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; pointer-events: none; }
+.par-image { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.is-entering .extra-background { visibility: visible; animation: entrance-background 2.75s ease both; }
+.is-entering .par { visibility: visible; animation: entrance-par 2.75s ease both; }
+@keyframes entrance-background { from { opacity: 0; } to { opacity: 1; } }
+@keyframes entrance-par {
+  0% { opacity: 0; transform: translate3d(0, 30px, 0); }
+  24% { opacity: 1; transform: translate3d(0, 0, 0); }
+  64% { opacity: 1; transform: translate3d(0, -7vh, 0); }
+  100% { opacity: 0; transform: translate3d(0, -110vh, 0); }
+}
+
+.enter-button {
+  position: absolute;
+  bottom: calc(6.5% + var(--safe-bottom));
+  left: 50%;
+  width: var(--enter-width);
+  max-width: calc(100% - 2 * var(--edge));
+  min-width: 0;
+  padding: 0; border: 0; background: transparent;
+  transform: translateX(-50%);
+  z-index: 7; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.enter-button img {
+  display: block; width: 100%; height: auto;
+  max-height: 25dvh; object-fit: contain;
+  transform: scale(.82);
+  transition: transform .35s ease, filter .35s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .enter-button:hover img { transform: scale(1.06) translateY(-.4rem); filter: brightness(1.08); }
+}
+.enter-button:focus-visible { outline: 3px solid white; outline-offset: 5px; border-radius: 12px; }
+.enter-button:disabled { cursor: default; }
+.enter-button:disabled img { transform: scale(.85); }
+
+#player {
+  position: absolute;
+  left: calc(var(--safe-left) + var(--edge));
+  bottom: calc(var(--safe-bottom) + var(--edge));
+  width: clamp(180px, 18vw, 290px);
+  max-width: calc(100% - 2 * var(--edge));
+  z-index: 8; opacity: .8;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* 大型桌機：PRO 相對原定位左移 200px。BALL 仍完全對齊背景。 */
+@media (min-width: 1920px) {
+  :root { --pro-shift-x: -200px; }
+}
+
+/* 中型桌機與大平板：兩側留安全間距，元素依寬度縮放。 */
+@media (max-width: 1440px) {
+  :root { --enter-width: min(400px, 39vw); }
+  #player { width: clamp(160px, 20vw, 260px); }
+}
+/* 平板與窄桌機 */
+@media (max-width: 1024px) {
+  :root { --enter-width: min(340px, 44vw); }
+  #player { width: clamp(155px, 22vw, 220px); }
+}
+/* 手機／直式平板：PRO 不縮到 50% 以下，播放器移至下方避免重疊。 */
+@media (max-width: 768px) {
+  :root { --edge: 12px; --enter-width: min(64vw, 320px); }
+  #player {
+    left: calc(var(--safe-left) + var(--edge));
+    bottom: calc(var(--safe-bottom) + var(--edge));
+    top: auto; /* 避免與手機上方最小 250px 的 PRO 文字重疊 */
+    width: min(43vw, 240px);
+    min-width: 0;
+  }
+  .enter-button { bottom: calc(7% + var(--safe-bottom)); }
+  .enter-button img { max-height: 21dvh; }
+}
+/* 小手機：PRO 保持 250px，僅調整 ENTER 與播放器的尺寸。 */
+@media (max-width: 480px) {
+  :root { --edge: 10px; --enter-width: min(78vw, 280px); }
+  #player { width: 42vw; }
+  .enter-button { bottom: calc(8% + var(--safe-bottom)); }
+  .enter-button img { max-height: 18dvh; }
+}
+/* 超窄手機 (320px 以下)。 */
+@media (max-width: 360px) {
+  :root { --edge: 7px; --enter-width: 76vw; }
+  #player { width: 42vw; }
+}
+/*
+  Mobile L / M / S：相對「原本 RWD 計算位置」進行累加位移。
+  L 376–425：PRO 右 25 / 上 25；BALL 右 18
+  M 321–375：PRO 右 50 / 上 50；BALL 右 36
+  S ≤320   ：PRO 右 75 / 上 75；BALL 右 54
+  在 426–1919px，這三個位移變數保持 0；1920px+ 只改 PRO。
+*/
+@media (min-width: 376px) and (max-width: 425px) {
+  :root { --pro-shift-x: 25px; --pro-shift-y: -25px; --ball-shift-x: 24px; }
+}
+@media (min-width: 321px) and (max-width: 375px) {
+  :root { --pro-shift-x: 50px; --pro-shift-y: -50px; --ball-shift-x: 48px; }
+}
+@media (max-width: 320px) {
+  :root { --pro-shift-x: 75px; --pro-shift-y: -75px; --ball-shift-x: 72px; }
+}
+
+/* 矮螢幕、手機橫式：入口和文字仍留在安全區，不讓播放器壓到 ENTER。 */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root { --edge: 8px; --enter-width: min(38vw, 260px); }
+  .enter-button { bottom: calc(2% + var(--safe-bottom)); }
+  .enter-button img { max-height: 24dvh; }
+  #player {
+    top: auto; bottom: calc(var(--safe-bottom) + var(--edge));
+    left: calc(var(--safe-left) + var(--edge));
+    width: min(200px, 28vw);
+  }
+}
+/* 超矮視窗（例如嵌入視窗）：優先保留主場景與可操作的入口。 */
+@media (max-height: 350px) {
+  .enter-button { bottom: calc(1% + var(--safe-bottom)); }
+  .enter-button img { max-height: 26dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter-button img { transition: none; }
+  .is-entering .extra-background { animation: none; visibility: visible; opacity: 1; }
+  .is-entering .par { animation: none; visibility: hidden; }
+}
+
+/* ===== ENTER 發光／星空穿梭：圓心直接跟隨 ball.png 的原圖座標 ===== */
+#warp-canvas {
+  position: absolute; inset: 0; display:block; width:100%;height:100%;
+  z-index: 9; pointer-events:none; opacity:0;
+}
+#warp-flash {
+  position:absolute; inset:0; z-index:10; pointer-events:none;
+  opacity:0;
+  /* 同步使用 script.js 由 ball.png 圓心算出的螢幕座標 */
+  background: radial-gradient(ellipse at var(--warp-center-x, 50%) var(--warp-center-y, 50%), #fff 0%, #eaf7ff 42%, #9dcfff 100%);
+}
+.entrance-page.is-warping #warp-canvas {opacity:1}
+.entrance-page.is-warping .enter-button {pointer-events:none}
+.entrance-page.is-warping #warp-flash {animation: star-warp-flash 2.86s linear forwards}
+@keyframes star-warp-flash {
+  0%,35% {opacity:0} 54% {opacity:.06} 69% {opacity:.18}
+  81% {opacity:.63} 94%,100% {opacity:1}
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrance-page.is-warping #warp-canvas {display:none}
+  .entrance-page.is-warping #warp-flash {animation: star-warp-easy .24s ease-in forwards}
+  @keyframes star-warp-easy {from{opacity:0}to{opacity:1}}
+}

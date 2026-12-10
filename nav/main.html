@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preorder</title>
+    <link rel="shortcut icon" href="img/favicon.jpg" type="image/x-icon">
+    <link rel="icon" href="img/favicon.jpg">
+    <link rel="stylesheet" href="mainstyle.css">
+    <link rel="stylesheet" href="nav.css">
+    <script src="dialog.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+
+<body data-page="main">
+     <!-- 共用 NAV：由 nav.js 注入，勿在此頁重複維護 Header -->
+     <div id="site-nav"></div>
+     <script src="nav.js"></script>
+    
+
+
+    
+    <div class="wrapper" id="xingyu-auth" aria-hidden="true">
+        <button type="button" class="icon-close" aria-label="關閉登入視窗"><ion-icon name="close-outline"></ion-icon></button>
+        <div class="form-box login">
+            <h2>登 入</h2>
+            <form action="#">
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                    <input type="text" required autocomplete="username">
+                    <label>帳號</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                    <input type="password"  required>
+                    <label>密碼</label>                    
+                </div>
+                <div class="remember-fogot">
+                    <label for=""><input type="checkbox" >記住帳號</label>
+                    <a href="#">忘記密碼?</a>
+                </div>
+                <button type="submit" class="btn" >登 入</button>
+                <div class="login-register"><P>還沒有帳號? <a href="#" class="register-link">去註冊</a></P>
+                
+                </div>
+            </form>
+        </div> 
+        <div class="form-box register">
+            <h2>註冊</h2>
+            <form action="#">
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="person"></ion-icon></span>
+                    <input type="text" required>
+                    <label>帳號</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                    <input type="text" required>
+                    <label>電子信箱</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                    <input type="password"  required>
+                    <label>密碼</label>                    
+                </div>
+                <div class="remember-fogot">
+                    <label for=""><input type="checkbox" >使用條款</label>
+                </div>
+                <button type="submit" class="btn" >註冊</button>
+                <div class="login-register"><P>已經 有帳號ㄌ? 
+                    <a href="#" class="login-link">登入</a></P>                
+                </div>
+            </form>
+        </div>       
+    </div>
+    <!-- N-A-V -->
+
+    <div class="extra-background"></div>
+    <div class="main-dialog-background" aria-hidden="true"></div>
+    <div class="person"><img src="img/Raido lk.png" alt="" draggable="false"></div>
+  
+    <div class="container">
+        <div class="dialog-container">
+            <div class="dialog-text" id="dialog-text"></div>
+            <button id="skip-button" class="skip-button">SKIP</button>
+        </div>
+    </div>
+        
+    <div id="dialog-buttons" class="hidden">
+        <button id="yes-button" class="skip-btn">是</button>
+        <button id="no-button" class="skip-btn">否</button>
+    </div>
+
+    <div class="LinkThree" >
+        <h1>Links</h1>
+        <br>
+        <center>
+        <div>
+            <button type="button" class="Link-close" aria-label="關閉支持視窗"><ion-icon name="close-outline"></ion-icon></button>
+        </div>
+            <a class="one" href=""><img src="img/" >TWITTER</a><br>
+        <a class="one" href=""><img src="" >TWITCH</a><br>
+        <a class="one" href=""><img src="" >PATREON</a><br>
+        <a class="one" href=""><img src="" >TRELLO</a><br>
+        <a class="one" href=""><img src="" >INSTAGRAM</a><br>
+        <a class="one" href=""><img src="" >NEOCITIES</a><br>
+        </center>
+    </div>
+
+
+<div id="xy-main-audio-control" class="xy-main-audio-control">
+    <button type="button" id="xy-main-audio-toggle" aria-controls="player" aria-expanded="false">♫ 顯示播放器</button>
+</div>
+<audio id="player" class="xy-audio-hidden" controls autoplay>
+    <source src="music/01.Welcome to my world.mp3" type="audio/mpeg">
+    您的瀏覽器不支援音頻播放。
+  </audio>
+  
+  <script>
+    // 設置音頻元素的初始音量
+    const audioElement = document.getElementById('player');
+    audioElement.volume = 0.35;
+    const audioToggle = document.getElementById('xy-main-audio-toggle');
+    audioToggle?.addEventListener('click', () => {
+      const visible = !audioElement.classList.toggle('xy-audio-hidden');
+      audioToggle.textContent = visible ? '♫ 隱藏播放器' : '♫ 顯示播放器';
+      audioToggle.setAttribute('aria-expanded', String(visible));
+    });  
+  </script>
+
+</body>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script></script>
+</html>

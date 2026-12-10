@@ -1,0 +1,152 @@
+/* XingYu shared NAV | loaded after page styles. Existing scene art preserved. */
+:root { --nav-padding: clamp(16px, 3.3vw, 76px); --nav-height: clamp(72px, 7vw, 104px); }
+#site-nav { position: relative; z-index: 400; }
+#site-nav .site-header { position: fixed; inset: 0 0 auto 0; left: 0; right: 0; top: 0; width: 100%; min-height: var(--nav-height); height: auto; padding: 10px var(--nav-padding); display: flex; align-items: center; justify-content: space-between; gap: 18px; background: url('img/nav.png') center / cover no-repeat; z-index: 400; box-sizing: border-box; }
+#site-nav .site-brand { display: inline-flex; flex: none; align-items: center; width: clamp(74px, 9vw, 120px); }
+#site-nav .site-brand img { position: static; inset: auto; display: block; width: 100%; max-width: 100%; height: auto; transform: none; }
+#site-nav .site-navigation { display: flex; align-items: center; justify-content: flex-end; flex-wrap: nowrap; gap: clamp(12px, 2.2vw, 42px); width: auto; padding: 0; margin: 0; background: none; position: static; }
+#site-nav .site-nav-link { position: relative; display: inline-block; padding: 9px 2px; margin: 0; right: auto; left: auto; top: auto; font-size: clamp(14px, 1.05vw, 18px); font-weight: 500; line-height: 1.4; color: white; text-decoration: none; white-space: nowrap; }
+#site-nav .site-nav-link::after { content: ''; position: absolute; height: 2px; left: 0; right: 0; bottom: 3px; border-radius: 4px; background: currentColor; transform: scaleX(0); transform-origin: center; transition: transform .2s ease; }
+#site-nav .site-nav-link:hover::after, #site-nav .site-nav-link:focus-visible::after, #site-nav .site-nav-link.is-current::after { transform: scaleX(1); }
+#site-nav .site-register { margin: 0 0 0 clamp(0px, .8vw, 12px); flex: none; width: auto; min-width: 116px; height: 44px; padding: 0 16px; border: 2px solid white; border-radius: 8px; background: transparent; color: white; font-size: 15px; cursor: pointer; }
+#site-nav .site-register:hover { background: white; color: #162938; }
+#site-nav .site-menu-toggle { display: none; border: 0; background: transparent; color: white; cursor: pointer; font-size: 32px; width: 48px; height: 48px; line-height: 1; align-items: center; justify-content: center; padding: 0; }
+#site-nav :focus-visible { outline: 3px solid #b9e7ff; outline-offset: 3px; }
+/* Mobile/tablet width: robust drop-down with no hardcoded left offsets. */
+@media (max-width: 768px) {
+  #site-nav .site-header { min-height: 72px; padding: 10px 16px; }
+  #site-nav .site-brand { width: 82px; }
+  #site-nav .site-menu-toggle { display: inline-flex; }
+  #site-nav .site-navigation { display: none; position: absolute; top: 100%; left: 0; right: 0; width: 100%; margin: 0; padding: 12px 18px 20px; background: rgba(12, 25, 43, .96); backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,.2); box-shadow: 0 12px 30px rgba(0,0,0,.35); flex-direction: column; align-items: stretch; gap: 2px; z-index: 401; }
+  #site-nav .site-navigation.is-open { display: flex; }
+  #site-nav .site-nav-link { padding: 12px 14px; font-size: 17px; text-align: center; }
+  #site-nav .site-nav-link::after { display: none; }
+  #site-nav .site-register { margin: 8px auto 0; width: min(100%, 260px); min-height: 46px; }
+}
+/* Shared overlay accessibility + keep original artwork and form styling. */
+.LinkThree, .soundtrack { max-width: calc(100vw - 32px); max-height: calc(100dvh - 110px); }
+.LinkThree .Link-close, .soundtrack #closeSoundtrack { cursor: pointer; }
+.LinkThree { position: fixed; left: 50%; top: 50%; margin: 0; transform: translate(-50%,-50%) scale(0); transform-origin: center; z-index: 610; }
+.LinkThree.open { transform: translate(-50%,-50%) scale(1); }
+.soundtrack { position: fixed; left: 50%; top: 50%; margin: 0; transform: translate(-50%,-50%) scale(0); transform-origin: center; z-index: 610; }
+@media (max-width: 480px) {
+  .LinkThree, .soundtrack { width: min(500px, calc(100vw - 24px)); height: min(600px, calc(100dvh - 112px)); overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) { #site-nav * { transition-duration: .01ms !important; } }
+
+.LinkThree .Link-close, .soundtrack #closeSoundtrack { border: 0; padding: 0; }
+
+/* Consistent popup centering even when a page brings legacy CSS */
+.LinkThree.open { transform: translate(-50%,-50%) scale(1); }
+
+/* 共用彈窗：支持／原聲帶／未來的彈窗共用同一個版型。 */
+:root { --xy-modal-vertical-gap: 31px; }
+.xy-modal {
+  position: fixed; inset: 0; margin: auto; padding: 0;
+  width: min(500px, calc(100vw - 24px)); height: min(600px, calc(100dvh - 24px));
+  max-width: none; max-height: calc(100dvh - 24px); box-sizing: border-box;
+  overflow: hidden; color: #fff;
+  background: linear-gradient(180deg, rgba(26,79,149,.94), rgba(60,141,199,.9));
+  border: 1px solid rgba(202,230,251,.7); border-radius: 18px;
+  box-shadow: 0 14px 42px rgba(4,21,54,.4);
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+}
+.xy-modal::backdrop { background: rgba(6,19,37,.58); backdrop-filter: blur(3px); }
+.xy-modal-head { min-height: 68px; padding: 10px 54px 8px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; position: relative; }
+.xy-modal-head h2 { margin: 0; position: static; font: 700 26px/1.15 inherit; font-size: 26px; text-align: center; color: white; }
+.xy-modal-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0 16px 0 20px; background: #142f47; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+.xy-modal-body { height: calc(100% - 68px); max-height: calc(100% - 68px); overflow-x: hidden; overflow-y: auto; padding: 24px 16px 20px; box-sizing: border-box; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior: contain; touch-action: pan-y; }
+.xy-modal-list { display: flex; flex-direction: column; align-items: center; gap: var(--xy-modal-vertical-gap); }
+.xy-modal-item { box-sizing: border-box; display: flex; flex: none; align-items: center; justify-content: center; width: min(250px,74%); min-height: 42px; margin: 0; padding: 7px 12px; border: 2px solid #111; border-radius: 24px; background: white; color: #57248e; font: 400 15px/1.4 inherit; font-size: 15px; text-decoration: none; text-align: center; cursor: pointer; }
+.xy-modal-item.is-unlinked { opacity: 1; cursor: default; }
+.xy-modal-item:hover:not(.is-unlinked), .xy-modal-item.is-selected { background: #e9f3ff; }
+.xy-modal-message { min-height: 0; margin: 8px 0 0; font-size: 13px; text-align: center; }
+.xy-shared-audio { display: block; width: min(100%,360px); margin: 18px auto 0; }
+.xy-modal-load-error { position: fixed; z-index: 99999; bottom: 16px; left: 50%; transform: translateX(-50%); background: #641b22; color: white; padding: 12px 18px; border-radius: 8px; max-width: 90vw; }
+@media (max-width: 480px) {
+  .xy-modal-head { min-height: 54px; padding: 10px 46px 6px; }
+  .xy-modal-head h2 { font-size: 22px; }
+  .xy-modal-body { height: calc(100% - 54px); max-height: calc(100% - 54px); padding: 18px 12px 20px; }
+  /* 注意：這是項目「上下」的間隔。手機保持相同距離，可上下捲動。 */
+  .xy-modal-list { gap: var(--xy-modal-vertical-gap); }
+  .xy-modal-item { min-height: 38px; font-size: 14px; }
+}
+
+/* V8: isolated authentication dialog. All geometry and transitions are defined here only. */
+#xingyu-auth {
+  position: fixed; top: 50%; left: 50%;
+  width: min(400px, calc(100vw - 32px)); height: min(440px, calc(100dvh - 32px));
+  max-width: none; max-height: none; margin: 0; padding: 0;
+  box-sizing: border-box; display: block;
+  border: 2px solid rgb(172,172,172); border-radius: 20px;
+  background: rgba(45, 105, 159, .30); backdrop-filter: blur(5px);
+  box-shadow: 0 0 30px rgba(0,0,0,.6);
+  overflow: hidden; z-index: 650;
+  transform: translate(-50%, -50%) scale(.96);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform .28s ease, opacity .28s ease, visibility 0s linear .28s, height .28s ease;
+}
+#xingyu-auth.active-popup {
+  transform: translate(-50%,-50%) scale(1); opacity: 1;
+  visibility: visible; pointer-events: auto;
+  transition: transform .28s ease, opacity .28s ease, height .28s ease;
+}
+#xingyu-auth.active { height: min(520px, calc(100dvh - 32px)); }
+#xingyu-auth .form-box {
+  position: absolute; top: 0; left: 0; right: auto; bottom: auto;
+  width: 100%; height: 100%; margin: 0;
+  padding: 42px clamp(20px, 6vw, 38px) 20px;
+  box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: center;
+  transition: transform .32s ease, opacity .24s ease;
+}
+#xingyu-auth .form-box.login { transform: translateX(0); opacity: 1; pointer-events: auto; }
+#xingyu-auth .form-box.register { transform: translateX(105%); opacity: 0; pointer-events: none; }
+#xingyu-auth.active .form-box.login { transform: translateX(-105%); opacity: 0; pointer-events: none; }
+#xingyu-auth.active .form-box.register { transform: translateX(0); opacity: 1; pointer-events: auto; }
+#xingyu-auth .form-box h2 { margin: 0; text-align: center; }
+#xingyu-auth .input-box { width: 100%; margin: 24px 0; }
+#xingyu-auth .input-box input { box-sizing: border-box; width: 100%; min-width: 0; }
+#xingyu-auth .login-register { margin: 20px 0 0; }
+#xingyu-auth .login-register a { margin-left: 0; }
+#xingyu-auth .icon-close { right: 0; top: 0; border: 0; padding: 0; }
+#xingyu-auth form { width: 100%; }
+#xingyu-auth .form-box [type=submit] { width: 100%; }
+@media (max-height: 550px) {
+  #xingyu-auth { height: min(440px, calc(100dvh - 16px)); }
+  #xingyu-auth.active { height: min(520px, calc(100dvh - 16px)); }
+  #xingyu-auth .form-box { overflow-y: auto; justify-content: flex-start; padding-top: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #xingyu-auth, #xingyu-auth .form-box { transition-duration: .01ms; }
+}
+
+
+/* V11: modal scaling is shared across every page. */
+.xy-modal[open] { opacity: 0; transform: scale(.88) translateY(14px); transform-origin: center; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .28s ease; }
+.xy-modal[open].is-visible { opacity: 1; transform: scale(1) translateY(0); }
+.xy-modal[open].is-closing { opacity: 0; transform: scale(.9) translateY(12px); }
+@media (prefers-reduced-motion: reduce) { .xy-modal[open] { transition-duration: .01ms; } }
+/* Audio controls consistent across page types, without moving the main page player. */
+.xy-main-audio-control, .xy-world-audio-control { position: fixed; z-index: 550; pointer-events: auto; }
+.xy-main-audio-control button, .xy-world-audio-control button { border: 1px solid rgba(255,255,255,.7); border-radius: 6px; color: white; background: rgba(13,32,53,.7); padding: 4px 7px; cursor: pointer; font: 500 11px/1.3 sans-serif; }
+body[data-page="main"] #player.xy-audio-hidden { display: none; }
+body[data-page="world"] #audioPlayer { position: fixed; top: calc(var(--nav-height) + 54px); left: 16px; max-width: calc(100vw - 32px); display: none; transform: none; opacity: .85; z-index: 550; }
+body[data-page="world"] #audioPlayer.xy-player-visible { display: block; transform: none; }
+@media(max-width:768px) { body[data-page="world"] #audioPlayer.xy-player-visible { display: block; } .xy-world-audio-control { left: 12px; top: calc(var(--nav-height) + 12px); } }
+
+/* Nonmodal dialog lets the NAV trigger remain clickable for second-click closing. */
+#site-nav { z-index: 700; }
+#site-nav .site-header { z-index: 700; }
+.xy-modal-scrim { position: fixed; inset: 0; z-index: 590; background: rgba(6,19,37,.58); backdrop-filter: blur(3px); }
+.xy-modal-scrim[hidden] { display: none; }
+.xy-modal { z-index: 760; }
+
+/* V23: 共用導覽列可在一般彈窗開啟時繼續點擊，支援跨面板切換。 */
+#site-nav, #site-nav .site-header { z-index: 900; }
+#site-nav, #site-nav * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#site-nav img { pointer-events: none; }

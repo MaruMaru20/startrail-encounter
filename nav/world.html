@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="world.css">
+    <link rel="shortcut icon" href="img/favicon.jpg" type="image/x-icon">
+    <script src="world.js" defer></script>
+    <link rel="stylesheet" href="world-ui-legacy.css">
+    <link rel="stylesheet" href="nav.css">
+
+    <title>介紹</title>
+</head>
+
+
+<body data-page="world">
+     <!-- 共用 NAV：由 nav.js 注入，勿在此頁重複維護 Header -->
+     <div id="site-nav"></div>
+     <script src="nav.js"></script>
+    
+
+
+    
+    <div class="wrapper" id="xingyu-auth" aria-hidden="true">
+        <button type="button" class="icon-close" aria-label="關閉登入視窗"><ion-icon name="close-outline"></ion-icon></button>
+        <div class="form-box login">
+            <h2>登 入</h2>
+            <form action="#">
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                    <input type="text" required autocomplete="username">
+                    <label>帳號</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                    <input type="password"  required>
+                    <label>密碼</label>                    
+                </div>
+                <div class="remember-fogot">
+                    <label for=""><input type="checkbox" >記住帳號</label>
+                    <a href="#">忘記密碼?</a>
+                </div>
+                <button type="submit" class="btn" >登 入</button>
+                <div class="login-register"><P>還沒有帳號? <a href="#" class="register-link">去註冊</a></P>
+                
+                </div>
+            </form>
+        </div> 
+        <div class="form-box register">
+            <h2>註冊</h2>
+            <form action="#">
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="person"></ion-icon></span>
+                    <input type="text" required>
+                    <label>帳號</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                    <input type="text" required>
+                    <label>電子信箱</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                    <input type="password"  required>
+                    <label>密碼</label>                    
+                </div>
+                <div class="remember-fogot">
+                    <label for=""><input type="checkbox" >使用條款</label>
+                </div>
+                <button type="submit" class="btn" >註冊</button>
+                <div class="login-register"><P>已經 有帳號ㄌ? 
+                    <a href="#" class="login-link">登入</a></P>                
+                </div>
+            </form>
+        </div>       
+    </div>
+    <!-- N-A-V -->
+
+<!-- LINKTREE -->
+<div class="LinkThree" >
+    <h1>Links</h1>
+    <br>
+    <center>
+    <div>
+        <button type="button" class="Link-close" aria-label="關閉支持視窗"><ion-icon name="close-outline"></ion-icon></button>
+    </div>
+    <a class="one" href=""><img src="" >Buy Soundtrack</a><br>
+    <a class="one" href=""><img src="" >TWITTER</a><br>
+    <a class="one" href=""><img src="" >TWITCH</a><br>
+    <a class="one" href=""><img src="" >PATREON</a><br>
+    
+    <a class="one" href=""><img src="" >INSTAGRAM</a><br>
+    <a class="one" href=""><img src="" >NEOCITIES</a><br>
+    </center>
+</div>
+
+
+
+
+
+ <!-- LINKTREE -->
+
+ <div class="xy-world-audio-control" id="xy-world-audio-control">
+    <button type="button" id="xy-world-audio-toggle" aria-expanded="false" aria-controls="audioPlayer" title="顯示或隱藏播放器（S）">♫ 顯示播放器</button>
+ </div>
+ <audio id="audioPlayer" controls >
+    <source id="audioSource" src="music/03.Fight fighters.mp3" type="audio/mp3">
+    Your browser does not support the audio element.
+</audio>
+
+
+
+<!-- Soundtrack Section -->
+<div class="soundtrack" id="soundtrackPanel">
+    <h1>原聲帶</h1>
+    <br>
+    <center>
+    <div>
+        <button type="button" class="Link-close" id="closeSoundtrack" aria-label="關閉原聲帶"><ion-icon name="close-outline"></ion-icon></button>
+    </div>
+
+    <!-- 音轨列表 -->
+    <div class="track">
+        <button class="trackButton" onclick="changeTrack('music/01.Welcome to my world.mp3', 'Welcome to my world')">Welcome to my world</button>
+    </div>
+    <div class="track">
+        <button class="trackButton" onclick="changeTrack('music/02.Sup beautiful day.mp3', 'Sup beautiful day')">Sup beautiful day</button>
+    </div>
+    <div class="track">
+        <button class="trackButton" onclick="changeTrack('music/03.Fight fighters.mp3', 'Fight fighters')">Fight fighters</button>
+    </div>
+    <div class="track">
+        <button class="trackButton" onclick="changeTrack('music/04.Darkness fall.mp3', 'Darkness fall')">Darkness fall</button>
+    </div>
+    <div class="track">
+        <button class="trackButton" onclick="changeTrack('music/05.Last fight.mp3', 'Last fight')">Last fight</button>
+    </div>
+    <div class="track">
+        <button class="trackButton" onclick="changeTrack('music/06.Happy pond.mp3', 'Happy pond')">Happy pond</button>
+    </div>
+    <div class="track">
+        <button class="trackButton" onclick="changeTrack('music/00.Escape from the world.mp3', 'Escape from the world')">Escape from the world</button>
+    </div>
+    </center>
+</div>
+<script>
+    // 原聲帶面板的開關事件已集中到 nav.js。
+    // 播放选中的音乐
+    function changeTrack(trackUrl, trackName) {
+        var audioPlayer = document.getElementById('audioPlayer');
+        var audioSource = document.getElementById('audioSource');
+        
+        // 设置音量为40%
+        audioPlayer.volume = 0.4;
+
+        // 更换音频文件
+        audioSource.src = trackUrl;
+        audioPlayer.load(); // 重新加载音频
+        audioPlayer.play(); // 播放新音轨
+    }
+
+    // 原功能：S 鍵切換播放器；額外提供可點擊的按鈕。
+    (function () {
+      const player = document.getElementById('audioPlayer');
+      const toggle = document.getElementById('xy-world-audio-toggle');
+      if (!player || !toggle) return;
+      let shown = false;
+      function setPlayerVisible(visible) {
+        shown = visible;
+        player.classList.toggle('xy-player-visible', shown);
+        toggle.setAttribute('aria-expanded', String(shown));
+        toggle.textContent = shown ? '♫ 隱藏播放器' : '♫ 顯示播放器';
+      }
+      toggle.addEventListener('click', () => setPlayerVisible(!shown));
+      document.addEventListener('keydown', event => {
+        if (event.key.toLowerCase() !== 's' || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+        if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+        setPlayerVisible(!shown);
+      });
+    })();
+</script>
+
+
+
+
+
+ 
+    <div class="banner">
+        <div class="slider" id="slider" style="--quantity: 10">
+            <div class="item" style="--position: 1"><img src="img/Raido1.png" alt=""></div>
+            <div class="item" style="--position: 2" ><img src="img/Ihwaz.png" alt=""></div>
+            <div class="item" style="--position: 3"><img src="img/algiz.png" alt=""></div>
+            <div class="item" style="--position: 4"><img src="img/kemono.png" alt=""></div>
+            <div class="item" style="--position: 5"><img src="img/05.png" alt=""></div>
+            <div class="item" style="--position: 6"><img src="img/06.png" alt=""></div>
+            <div class="item" style="--position: 7"><img src="img/07.png" alt=""></div>
+            <div class="item" style="--position: 8"><img src="img/08.png" alt=""></div>
+            <div class="item" style="--position: 9"><img src="img/09.png" alt=""></div>
+            <div class="item" style="--position: 10"><img src="img/10.png" alt=""></div>
+        </div>
+        <div class="extra"></div>
+        
+        <div class="content">
+            <h1 data-content="找尋..真理?">
+                找尋..真理?
+            </h1>
+            
+            <div class="author">
+                
+                <h2 class="info">石像</h2>
+                
+                <pre class="info">　‵̶҈‵̴̷‵̴‵҈
+                    
+                    
+                    `҈̧̦͔̯̫̪̗̐͑͐̂͡ͅ `̴̨͈̳͇̰͓͇̠̯̔̉͞`҈̠̖̦͕̩̠̳̱҇́͑̃̅̓͑̀̚͢`̷̧̣̦͓̤̑͊́̄̏̇̆̔͝`̵̨͈̰̰̘̀̓͗͑͛̓͞`҉̡͕̩͇̦̳҇͑̿̋̋`҉̜̜͚̬̂̊̈́́̈́͒͢͞ `̴̛̜̗̰̙̖͖̪͈͊̅͒͑͜ `̷̨͕̝͉̟͕͗̔͆̊̓̍͞ `̶̡̦̭̰̖̰̯̊͑͊̏̀̇͊̕ 
+                    
+                    </pre>
+            </div>
+            <div class="model"></div>
+            
+        </div>
+        
+    </div>
+    
+    
+
+
+</body>
+<style>
+
+</style>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</html>
+
