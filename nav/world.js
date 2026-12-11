@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
             title: "仙獸",
             heading: "樊亞",
             info: "牛兔\n大兔仙族\n \n百年難得一見\n欸....等等...別走..呀....",
-            model: "img/kemono.gif",
+            model: "img/kemono_play_once.webp",
         },
         {
             title: "術師",
