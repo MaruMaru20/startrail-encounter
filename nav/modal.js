@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   if (window.XingYuModal?.open) return;
+  const scriptURL = document.currentScript?.src || document.baseURI;
   const panels = {
     support: {
       title: 'Links',
@@ -17,13 +18,13 @@
       title: '原聲帶',
       kind: 'tracks',
       items: [
-        {label:'Welcome to my world',file:'music/01.Welcome to my world.mp3'},
-        {label:'Sup beautiful day',file:'music/02.Sup beautiful day.mp3'},
-        {label:'Fight fighters',file:'music/03.Fight fighters.mp3'},
-        {label:'Darkness fall',file:'music/04.Darkness fall.mp3'},
-        {label:'Last fight',file:'music/05.Last fight.mp3'},
-        {label:'Happy pond',file:'music/06.Happy pond.mp3'},
-        {label:'Escape from the world',file:'music/00.Escape from the world.mp3'}
+        {label:'Welcome to my world',file:'music/01.Welcome to my world.opus'},
+        {label:'Sup beautiful day',file:'music/02.Sup beautiful day.opus'},
+        {label:'Fight fighters',file:'music/03.Fight fighters.opus'},
+        {label:'Darkness fall',file:'music/04.Darkness fall.opus'},
+        {label:'Last fight',file:'music/05.Last fight.opus'},
+        {label:'Happy pond',file:'music/06.Happy pond.opus'},
+        {label:'Escape from the world',file:'music/00.Escape from the world.opus'}
       ]
     }
   };
@@ -50,18 +51,26 @@
       if (!track) return;
       const item = panels.soundtrack.items[Number(track.dataset.track)];
       if(!item) return;
-      let audio = document.getElementById('xy-shared-audio');
+      const audio = document.getElementById('audioPlayer') || document.getElementById('player');
+      const message = body.querySelector('.xy-modal-message');
       if (!audio) {
-        audio = document.createElement('audio');
-        audio.id = 'xy-shared-audio';
-        audio.controls = true;
-        audio.className = 'xy-shared-audio';
-        body.append(audio);
+        message.textContent = '找不到頁面上的音樂播放器。';
+        return;
       }
-      const script = Array.from(document.scripts).find(el => /(?:^|\/)modal\.js(?:[?#]|$)/.test(el.src));
-      const src = new URL(item.file, script ? new URL('.', script.src) : document.baseURI);
-      audio.src = src.href; audio.volume = .4; audio.load();
-      audio.play().catch(() => { body.querySelector('.xy-modal-message').textContent='請點選播放器上的播放鍵。'; });
+
+      // 更新既有 <source>，保留播放器的音量與顯示狀態。
+      const source = audio.querySelector('source') || audio;
+      const src = new URL(item.file, scriptURL).href;
+      message.textContent = '';
+      if (source.src !== src) {
+        source.src = src;
+        audio.load();
+      }
+      audio.play().catch(error => {
+        if (error.name !== 'AbortError' && activePanel === 'soundtrack' && message.isConnected) {
+          message.textContent = '無法播放這首曲目，請再點一次。';
+        }
+      });
       body.querySelectorAll('[data-track]').forEach(b=>b.classList.toggle('is-selected',b===track));
     });
   }
@@ -77,9 +86,6 @@
     if (!wasOpen) dialog.classList.remove('is-visible');
     lastTrigger = trigger || null;
     activePanel = key;
-    // 切離原聲帶時，不要讓已移除的 audio 持續播放。
-    const previousAudio = body.querySelector('#xy-shared-audio');
-    if (previousAudio) { previousAudio.pause(); previousAudio.removeAttribute('src'); previousAudio.load(); }
     title.textContent=panels[key].title;
     dialog.dataset.kind=panels[key].kind || 'links';
     body.replaceChildren();
