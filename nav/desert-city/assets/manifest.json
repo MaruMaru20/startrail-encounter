@@ -1,0 +1,116 @@
+{
+ "W": 1920,
+ "H": 1408,
+ "layers": [
+  {
+   "name": "fgR",
+   "d": 470,
+   "x": 1385,
+   "y": 1301,
+   "w": 535,
+   "h": 107,
+   "file": "layers/fgR.webp",
+   "kb": 17
+  },
+  {
+   "name": "fgL",
+   "d": 470,
+   "x": 0,
+   "y": 1273,
+   "w": 1920,
+   "h": 135,
+   "file": "layers/fgL.webp",
+   "kb": 14
+  },
+  {
+   "name": "sand_near",
+   "d": 500,
+   "x": -560,
+   "y": 1343,
+   "w": 3040,
+   "h": 65,
+   "file": "layers/sand_near.webp",
+   "kb": 12
+  },
+  {
+   "name": "plat",
+   "d": 560,
+   "x": 0,
+   "y": 1209,
+   "w": 1920,
+   "h": 199,
+   "file": "layers/plat.webp",
+   "kb": 34
+  },
+  {
+   "name": "mesa_low",
+   "d": 600,
+   "x": 0,
+   "y": 1118,
+   "w": 1920,
+   "h": 290,
+   "file": "layers/mesa_low.webp",
+   "kb": 32
+  },
+  {
+   "name": "mesa_up",
+   "d": 625,
+   "x": 0,
+   "y": 976,
+   "w": 1920,
+   "h": 432,
+   "file": "layers/mesa_up.webp",
+   "kb": 17
+  },
+  {
+   "name": "tower",
+   "d": 665,
+   "x": 0,
+   "y": 591,
+   "w": 1920,
+   "h": 817,
+   "file": "layers/tower.webp",
+   "kb": 29
+  },
+  {
+   "name": "sand_mid",
+   "d": 800,
+   "x": -560,
+   "y": 1285,
+   "w": 3040,
+   "h": 111,
+   "file": "layers/sand_mid.webp",
+   "kb": 9
+  },
+  {
+   "name": "spire",
+   "d": 900,
+   "x": 0,
+   "y": 591,
+   "w": 1920,
+   "h": 817,
+   "file": "layers/spire.webp",
+   "kb": 16
+  },
+  {
+   "name": "far",
+   "d": 1250,
+   "x": -560,
+   "y": 591,
+   "w": 3040,
+   "h": 817,
+   "file": "layers/far.webp",
+   "kb": 40
+  },
+  {
+   "name": "sand_far",
+   "d": 1350,
+   "x": -560,
+   "y": 1255,
+   "w": 3040,
+   "h": 101,
+   "file": "layers/sand_far.webp",
+   "kb": 7
+  }
+ ]
+}

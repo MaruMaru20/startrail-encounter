@@ -1,8 +1,6 @@
 
 
 
-@import url('https://fonts.cdnfonts.com/css/helzapoppin');
-@import url('https://fonts.cdnfonts.com/css/poppins');
 body {
     margin: 0; /* Remove browser default 8px offset and overflow. */
     overflow: hidden;

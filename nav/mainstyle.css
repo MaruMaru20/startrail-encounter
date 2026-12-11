@@ -11,8 +11,6 @@ body {
     align-items: center;
     min-height: 100vh;
     
-    background-size: cover;
-    background-position: top;
     overflow: hidden;
     
 }
@@ -23,20 +21,6 @@ body {
     align-items: center; /* 確保按鈕與文字垂直對齊 */
 }
 
-.extra-background {
-    background: url('img/bg.webp') no-repeat;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    /* background-repeat: no-repeat; */
-    /* background-attachment: fixed; */
-    background-position: center;
-    background-size: cover;
-    z-index: -99; /* 確保它在主內容後面 */
-    opacity: 1;
-}
 
 header {
     position: fixed;
@@ -628,7 +612,18 @@ header {
 html:has(body[data-page="main"]), body[data-page="main"] { margin: 0; width: 100%; min-height: 100%; overflow-x: clip; }
 body[data-page="main"] { display: block; height: 100vh; height: 100dvh; overflow: hidden; background: #163d6e; }
 body[data-page="main"] #site-nav { position: static; width: 0; height: 0; }
-body[data-page="main"] > .extra-background { position: fixed; inset: 0; width: 100vw; width: 100%; height: 100vh; height: 100dvh; background-position: center center; background-size: cover; z-index: 0; }
+body[data-page="main"] > .desert-city-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #13284f;
+  overflow: hidden;
+}
+
+body[data-page="main"] > .desert-city-backdrop.is-static {
+  background: #13284f url('desert-city/static-scene.webp') 20% bottom / cover no-repeat;
+}
 /* One dedicated, non-interactive guide backdrop. No generic .content selector. */
 body[data-page="main"] > .main-dialog-background {
   position: fixed;
@@ -813,3 +808,15 @@ body[data-page="main"] > .container .dialog-container {
     -webkit-tap-highlight-color: transparent;
 }
 
+
+#desert-city-background {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#desert-city-background.is-ready {
+  opacity: 1;
+}
