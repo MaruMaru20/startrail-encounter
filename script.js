@@ -34,7 +34,7 @@
   let entering = false;
 
   if (audio) audio.volume = 0.35;
-  // ball.png 尚未隨檔案提供；若使用者尚未放入，不留下壞圖示。
+  // ball.webp 尚未隨檔案提供；若使用者尚未放入，不留下壞圖示。
   if (ballLayer) ballLayer.addEventListener('error', () => { ballLayer.hidden = true; });
 
   const random = (min, max) => min + Math.random() * (max - min);
@@ -183,7 +183,7 @@
     warpCanvas.width = Math.round(w * dpr);
     warpCanvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // 光球外緣實測：ball.png (1920×1408) 的圓心約 (904, 583)。
+    // 光球外緣實測：ball.webp (1920×1408) 的圓心約 (904, 583)。
     // 依 BALL 圖片本身的 object-fit: cover 及 object-position 裁切計算，
     // 不再使用依 RWD 猜測的像素偏移。Mobile L/M/S 自然跟隨 --ball-shift-x。
     const BALL_CENTER = { x: 904, y: 583 };

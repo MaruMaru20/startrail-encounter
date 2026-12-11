@@ -1,5 +1,5 @@
 /* 星遇｜入口頁全尺寸 RWD
-   原始美術基準：1920 × 1408。背景與 ball.png 必須以相同 cover 裁切。
+   原始美術基準：1920 × 1408。背景與 ball.webp 必須以相同 cover 裁切。
    PRO 與 BALL 分別套用 Mobile L/M/S 累加位移；一般尺寸 BALL 與背景絕對對齊。
 */
 :root {
@@ -212,7 +212,7 @@ button { font: inherit; }
   .is-entering .par { animation: none; visibility: hidden; }
 }
 
-/* ===== ENTER 發光／星空穿梭：圓心直接跟隨 ball.png 的原圖座標 ===== */
+/* ===== ENTER 發光／星空穿梭：圓心直接跟隨 ball.webp 的原圖座標 ===== */
 #warp-canvas {
   position: absolute; inset: 0; display:block; width:100%;height:100%;
   z-index: 9; pointer-events:none; opacity:0;
@@ -220,7 +220,7 @@ button { font: inherit; }
 #warp-flash {
   position:absolute; inset:0; z-index:10; pointer-events:none;
   opacity:0;
-  /* 同步使用 script.js 由 ball.png 圓心算出的螢幕座標 */
+  /* 同步使用 script.js 由 ball.webp 圓心算出的螢幕座標 */
   background: radial-gradient(ellipse at var(--warp-center-x, 50%) var(--warp-center-y, 50%), #fff 0%, #eaf7ff 42%, #9dcfff 100%);
 }
 .entrance-page.is-warping #warp-canvas {opacity:1}

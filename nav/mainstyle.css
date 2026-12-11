@@ -24,7 +24,7 @@ body {
 }
 
 .extra-background {
-    background: url('img/bg.png') no-repeat;
+    background: url('img/bg.webp') no-repeat;
     position: absolute;
     top: 0;
     left: 0;
@@ -44,7 +44,7 @@ header {
     left: 0;
     width: 100%;
     padding: 20px 50px; /* 調整間距 */
-    background: url('img/nav.png') no-repeat;
+    background: url('img/nav.webp') no-repeat;
     background-size: cover;
     display: flex;
     justify-content: space-between; /* 讓內容兩邊對齊 */
@@ -634,7 +634,7 @@ body[data-page="main"] > .main-dialog-background {
   position: fixed;
   left: 0; right: 0; bottom: 0; top: auto;
   width: 100%; height: clamp(130px, 23dvh, 320px);
-  background: url('img/Read bar.png') center / cover no-repeat;
+  background: url('img/Read bar.webp') center / cover no-repeat;
   z-index: 4; pointer-events: none;
   opacity: 0;
   animation: fadeInUpContent 1.5s ease forwards;

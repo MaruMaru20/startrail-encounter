@@ -24,7 +24,7 @@
     return `<a class="site-nav-link${current ? ' is-current' : ''}" href="${target}" data-nav="${link.key}"${current ? ' aria-current="page"' : ''}>${link.label}</a>`;
   }).join('');
   mount.innerHTML = `<header class="site-header">
-    <a class="site-brand" href="${route('../index.html')}" aria-label="返回星遇入口頁"><img src="${route('img/LOGO4.png')}" alt="星遇 LOGO"></a>
+    <a class="site-brand" href="${route('../index.html')}" aria-label="返回星遇入口頁"><img src="${route('img/LOGO4.webp')}" alt="星遇 LOGO"></a>
     <nav class="site-navigation" id="site-navigation" aria-label="主選單">${navLinks}
       <button class="btnLogin-popup site-register" type="button">預先註冊</button>
     </nav>

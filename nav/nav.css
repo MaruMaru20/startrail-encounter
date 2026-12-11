@@ -1,7 +1,7 @@
 /* XingYu shared NAV | loaded after page styles. Existing scene art preserved. */
 :root { --nav-padding: clamp(16px, 3.3vw, 76px); --nav-height: clamp(72px, 7vw, 104px); }
 #site-nav { position: relative; z-index: 400; }
-#site-nav .site-header { position: fixed; inset: 0 0 auto 0; left: 0; right: 0; top: 0; width: 100%; min-height: var(--nav-height); height: auto; padding: 10px var(--nav-padding); display: flex; align-items: center; justify-content: space-between; gap: 18px; background: url('img/nav.png') center / cover no-repeat; z-index: 400; box-sizing: border-box; }
+#site-nav .site-header { position: fixed; inset: 0 0 auto 0; left: 0; right: 0; top: 0; width: 100%; min-height: var(--nav-height); height: auto; padding: 10px var(--nav-padding); display: flex; align-items: center; justify-content: space-between; gap: 18px; background: url('img/nav.webp') center / cover no-repeat; z-index: 400; box-sizing: border-box; }
 #site-nav .site-brand { display: inline-flex; flex: none; align-items: center; width: clamp(74px, 9vw, 120px); }
 #site-nav .site-brand img { position: static; inset: auto; display: block; width: 100%; max-width: 100%; height: auto; transform: none; }
 #site-nav .site-navigation { display: flex; align-items: center; justify-content: flex-end; flex-wrap: nowrap; gap: clamp(12px, 2.2vw, 42px); width: auto; padding: 0; margin: 0; background: none; position: static; }
