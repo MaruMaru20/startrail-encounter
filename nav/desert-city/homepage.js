@@ -2,16 +2,12 @@ import { assets } from './embedded-assets.js';
 import { create } from './desert-city-bg.js';
 
 const canvas = document.getElementById('desert-city-background');
-const backdrop = canvas.parentElement;
 
 function showStaticScene() {
   canvas.classList.remove('is-ready');
-  backdrop.classList.add('is-static');
 }
 
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  showStaticScene();
-} else {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let scene;
   try {
     scene = create(canvas, {

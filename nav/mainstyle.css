@@ -617,12 +617,35 @@ body[data-page="main"] > .desert-city-backdrop {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-color: #13284f;
   overflow: hidden;
+  container-type: size;
 }
 
-body[data-page="main"] > .desert-city-backdrop.is-static {
-  background: #13284f url('desert-city/static-scene.webp') 20% bottom / cover no-repeat;
+.desert-city-poster-frame {
+  /* Match the engine's 1920×1408 paint area, 960-row floor and 2200-column cap. */
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: max(136.363636cqh, min(100cqw, 200cqh), 87.272727cqw);
+  aspect-ratio: 1920 / 1408;
+  transform: translateX(-20%);
+}
+
+.desert-city-poster {
+  position: absolute;
+  left: -7.291667%;
+  bottom: 0;
+  display: block;
+  width: 114.583333%;
+  height: 100%;
+  max-width: none;
+}
+
+@container (min-aspect-ratio: 2 / 1) {
+  .desert-city-poster-frame {
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 /* One dedicated, non-interactive guide backdrop. No generic .content selector. */
 body[data-page="main"] > .main-dialog-background {
@@ -810,6 +833,8 @@ body[data-page="main"] > .container .dialog-container {
 
 
 #desert-city-background {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -819,4 +844,5 @@ body[data-page="main"] > .container .dialog-container {
 
 #desert-city-background.is-ready {
   opacity: 1;
+  transition: opacity 220ms ease-out;
 }

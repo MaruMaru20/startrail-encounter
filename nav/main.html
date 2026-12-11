@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Preorder</title>
+    <title>星遇</title>
     <link rel="shortcut icon" href="../img/favicon.jpg" type="image/x-icon">
     <link rel="icon" href="../img/favicon.jpg">
+    <link rel="preload" href="desert-city/static-scene.webp" as="image">
     <link rel="stylesheet" href="mainstyle.css">
     <link rel="stylesheet" href="nav.css">
     <script defer src="desert-city/homepage.bundle.js"></script>
@@ -80,6 +81,9 @@
     <!-- N-A-V -->
 
     <div class="desert-city-backdrop" aria-hidden="true">
+        <div class="desert-city-poster-frame">
+            <img class="desert-city-poster" src="desert-city/static-scene.webp" alt="" width="2200" height="1408" fetchpriority="high">
+        </div>
         <canvas id="desert-city-background"></canvas>
     </div>
     <div class="main-dialog-background" aria-hidden="true"></div>
