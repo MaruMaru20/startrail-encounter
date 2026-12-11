@@ -92,7 +92,7 @@
       const pass = form.querySelector('input[type="password"]');
       const icon = form.querySelector('ion-icon[name="lock-closed"]');
       if (!pass || !icon) return;
-      const change = () => { pass.type = pass.type === 'password' ? 'text' : 'password'; icon.name = pass.type === 'password' ? 'lock-closed' : 'lock-open-outline'; };
+      const change = () => { pass.type = pass.type === 'password' ? 'text' : 'password'; icon.setAttribute('name', pass.type === 'password' ? 'lock-closed' : 'lock-open-outline'); };
       icon.setAttribute('role', 'button'); icon.setAttribute('tabindex', '0'); icon.setAttribute('aria-label', '切換密碼顯示');
       icon.addEventListener('click',change);
       icon.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); change(); } });

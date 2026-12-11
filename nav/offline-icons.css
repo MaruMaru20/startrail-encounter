@@ -1,0 +1,12 @@
+ion-icon {
+  display: inline-block;
+  min-width: 1em;
+  font-family: "Segoe UI Symbol", sans-serif;
+  text-align: center;
+}
+
+ion-icon[name="close-outline"]::before { content: "×"; }
+ion-icon[name="mail"]::before { content: "✉"; }
+ion-icon[name="person"]::before { content: "♟"; }
+ion-icon[name="lock-closed"]::before { content: "🔒"; }
+ion-icon[name="lock-open-outline"]::before { content: "🔓"; }
