@@ -3,6 +3,9 @@
 (() => {
   // ===== 頁面及素材設定 =====
   const NEXT_PAGE = 'nav/main.html';
+  const arrivalPoster = new Image();
+  arrivalPoster.src = 'nav/desert-city/static-scene.webp';
+  const arrivalPosterReady = arrivalPoster.decode().catch(() => {});
   const TRANSITION_MS = 2860;
 
   // 背景原圖為 1920 × 1408；下方有地板。
@@ -259,7 +262,10 @@
       if (status) status.textContent = '正在穿越星空，前往星遇的世界';
       if (!reducedMotion.matches) beginWarp();
       try { sessionStorage.setItem('xingyu-arrival', '1'); } catch (_) {}
-      navigateTimer = window.setTimeout(() => window.location.assign(NEXT_PAGE), reducedMotion.matches ? 240 : TRANSITION_MS);
+      navigateTimer = window.setTimeout(async () => {
+        await arrivalPosterReady;
+        if (entering) window.location.assign(NEXT_PAGE);
+      }, reducedMotion.matches ? 240 : TRANSITION_MS);
     });
   }
 
