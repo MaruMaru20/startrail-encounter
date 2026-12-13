@@ -820,6 +820,16 @@ body[data-page="main"] > .person.hidden {
     }
 }
 
+/* Prevent a one-frame guide flash on return navigation after first completion. */
+html.xy-guide-already-completed body[data-page="main"] > .container,
+html.xy-guide-already-completed body[data-page="main"] > .main-dialog-background,
+html.xy-guide-already-completed body[data-page="main"] > .person {
+    animation: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
 /* V27 — Only main-page guide interaction & portrait UX; no layout changes. */
 body[data-page="main"] > .person,
 body[data-page="main"] > .person img,
