@@ -182,6 +182,8 @@ function skipDialog() {
 
 function endDialog() {
     if (isExiting || isEnded) return;
+    // 從這一刻起首次對話已完成；即使立刻切頁，也不會再次自動播放。
+    markFirstGuideCompleted();
     isExiting = true;
     clearInterval(typingTimer);
     clearTimeout(advanceTimer);
@@ -202,13 +204,14 @@ function endDialog() {
         person.classList.remove("xy-guide-exiting");
         isExiting = false;
         isEnded = true;
-        markFirstGuideCompleted();
         exitTimer = null;
     }, GUIDE_EXIT_MS);
 }
 
 function resetDialog() {
+    if (!hasCompletedFirstGuide() || isExiting || isResetting || !isEnded) return;
     clearGuideTimers();
+    document.documentElement.classList.remove("xy-guide-already-completed");
     isExiting = false;
     isEnded = false;
     isResetting = true;
@@ -250,6 +253,7 @@ if (container && person && guideBackground && dialogTextElement && skipButton &&
     if (hasCompletedFirstGuide()) {
         // 首次引導已完成：返回主頁時保持收起，不因頁面重新載入而自動播放。
         isEnded = true;
+        document.documentElement.classList.add("xy-guide-already-completed");
         [container, guideBackground, person].forEach(element => element.classList.add("hidden"));
     } else {
         showNextDialog();
