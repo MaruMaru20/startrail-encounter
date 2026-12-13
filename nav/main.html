@@ -16,10 +16,12 @@
     <link rel="icon" href="../img/favicon.jpg">
     <link rel="preload" href="desert-city/static-scene.webp" as="image">
     <link rel="stylesheet" href="mainstyle.css">
+    <link rel="stylesheet" href="post-guide-popup.css">
     <link rel="stylesheet" href="nav.css">
     <link rel="stylesheet" href="nav-a-plus.css" data-xy-nav-a-plus>
     <script defer src="desert-city/homepage.bundle.js"></script>
     <script src="dialog.js" defer></script>
+    <script src="post-guide-popup.js" defer></script>
 
     <link rel="stylesheet" href="offline-icons.css">
 </head>
@@ -126,6 +128,105 @@
         </center>
     </div>
 
+
+
+    <!-- 首頁引導完成後的全畫面旅人接待站；背景城市動畫持續播放。 -->
+    <section id="xy-post-guide" class="xy-post-guide" role="dialog" aria-modal="true"
+        aria-labelledby="xy-post-guide-title" aria-describedby="xy-post-guide-description"
+        aria-hidden="true" hidden>
+        <header class="xy-post-guide-topbar">
+            <div class="xy-post-guide-brand">
+                <span class="xy-post-guide-sigil" aria-hidden="true">✧</span>
+                <div>
+                    <p class="xy-post-guide-eyebrow">DEVIEN PORT · ARRIVAL TERMINAL</p>
+                    <h1 id="xy-post-guide-title">旅人接待站</h1>
+                </div>
+            </div>
+            <p id="xy-post-guide-description" class="xy-post-guide-status">
+                <span class="xy-post-guide-status-dot" aria-hidden="true"></span>
+                路標已接入系統
+            </p>
+            <button type="button" class="xy-post-guide-dismiss" id="xy-post-guide-dismiss">
+                稍後再說 <span aria-hidden="true">↗</span>
+            </button>
+        </header>
+
+        <div class="xy-post-guide-grid">
+            <section class="xy-post-card xy-post-card--updates" aria-labelledby="xy-post-updates-title">
+                <div class="xy-post-card-heading">
+                    <div>
+                        <p class="xy-post-kicker">JOURNAL OF CHANGES</p>
+                        <h2 id="xy-post-updates-title">更新履歷</h2>
+                        <p class="xy-post-card-intro">旅程持續延伸，這裡記錄星遇的每次變化。</p>
+                    </div>
+                    <span class="xy-post-version">CURRENT <b>V4</b></span>
+                </div>
+
+                <div class="xy-post-update-list">
+                    <article class="xy-post-update">
+                        <span class="xy-post-update-mark" aria-hidden="true">01</span>
+                        <div>
+                            <div class="xy-post-update-meta"><span>GUIDE</span><span>首頁引導</span></div>
+                            <h3>萊多的訊號已接入</h3>
+                            <p>首次登場加入雜訊顯影效果，並調整逐字對話與完成後的流程。</p>
+                        </div>
+                    </article>
+                    <article class="xy-post-update">
+                        <span class="xy-post-update-mark" aria-hidden="true">02</span>
+                        <div>
+                            <div class="xy-post-update-meta"><span>WORLD</span><span>世界介紹</span></div>
+                            <h3>德維恩港正式亮相</h3>
+                            <p>整合 2.5D 城市場景，讓旅人能先從港口認識這個世界。</p>
+                        </div>
+                    </article>
+                    <article class="xy-post-update">
+                        <span class="xy-post-update-mark" aria-hidden="true">03</span>
+                        <div>
+                            <div class="xy-post-update-meta"><span>NAVIGATION</span><span>導覽系統</span></div>
+                            <h3>星軌導覽介面更新</h3>
+                            <p>更新共用 NAV、星體軌跡效果與介紹頁預先載入流程。</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="xy-post-card-foot">
+                    <span>STARTRAIL · ENCOUNTER</span>
+                    <span>旅途紀錄持續更新 <i aria-hidden="true">✦</i></span>
+                </div>
+            </section>
+
+            <section class="xy-post-card xy-post-card--launch" aria-labelledby="xy-post-launch-title">
+                <div class="xy-post-launch-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="xy-post-kicker">YOUR JOURNEY BEGINS</p>
+                <h2 id="xy-post-launch-title">開始遊戲</h2>
+                <p class="xy-post-launch-copy">越過港口的邊界，踏上屬於你的旅程。</p>
+                <div class="xy-post-launch-bottom">
+                    <span class="xy-post-launch-note"><i aria-hidden="true"></i> 冒險入口準備中</span>
+                    <button type="button" id="xy-post-start" class="xy-post-start-button">
+                        <span>開始遊戲</span><b aria-hidden="true">↗</b>
+                    </button>
+                </div>
+                <p class="xy-post-launch-feedback" id="xy-post-start-feedback" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="xy-post-card xy-post-card--intel" aria-labelledby="xy-post-intel-title">
+                <div class="xy-post-intel-heading">
+                    <div>
+                        <p class="xy-post-kicker">PORT BULLETIN</p>
+                        <h2 id="xy-post-intel-title">港口情報</h2>
+                    </div>
+                    <span class="xy-post-intel-stamp" aria-hidden="true">DW</span>
+                </div>
+                <div class="xy-post-intel-message">
+                    <span class="xy-post-intel-line" aria-hidden="true"></span>
+                    <p>白牙導航已接入系統。抵達目的地後，萊多會在城門內與你匯合。</p>
+                </div>
+                <a class="xy-post-world-link" href="world.html">
+                    <span>查看德維恩港介紹</span><b aria-hidden="true">→</b>
+                </a>
+            </section>
+        </div>
+    </section>
 
 <div id="xy-main-audio-control" class="xy-main-audio-control">
     <button type="button" id="xy-main-audio-toggle" aria-controls="player" aria-expanded="false">♫ 顯示播放器</button>

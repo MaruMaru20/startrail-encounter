@@ -233,6 +233,10 @@ function endDialog() {
         isExiting = false;
         isEnded = true;
         exitTimer = null;
+        // 首次引導離場完成後，通知首頁接待站顯示；跳過流程也會走到這裡。
+        document.dispatchEvent(new CustomEvent("xingyu:guide-completed", {
+            detail: { source: "raido-guide" }
+        }));
     }, GUIDE_EXIT_MS);
 }
 
