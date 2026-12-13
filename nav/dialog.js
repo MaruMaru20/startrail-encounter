@@ -17,6 +17,17 @@ const noButton = document.getElementById("no-button");
 const dialogButtons = document.getElementById("dialog-buttons");
 
 const typingSpeed = 100;
+const GUIDE_COMPLETED_KEY = "xingyu-raido-guide-completed-v1";
+
+function hasCompletedFirstGuide() {
+    try { return localStorage.getItem(GUIDE_COMPLETED_KEY) === "1"; }
+    catch (_) { return false; }
+}
+
+function markFirstGuideCompleted() {
+    try { localStorage.setItem(GUIDE_COMPLETED_KEY, "1"); }
+    catch (_) { /* Storage unavailable: current page state still remains completed. */ }
+}
 const GUIDE_EXIT_MS = 1750; // 與 mainstyle.css 角色離場時間一致，稍留緩衝。
 let currentDialogIndex = 0;
 let isSkipping = false;
@@ -191,6 +202,7 @@ function endDialog() {
         person.classList.remove("xy-guide-exiting");
         isExiting = false;
         isEnded = true;
+        markFirstGuideCompleted();
         exitTimer = null;
     }, GUIDE_EXIT_MS);
 }
@@ -235,7 +247,13 @@ function handleNoClick(event) {
 }
 
 if (container && person && guideBackground && dialogTextElement && skipButton && dialogButtons && yesButton && noButton) {
-    showNextDialog();
+    if (hasCompletedFirstGuide()) {
+        // 首次引導已完成：返回主頁時保持收起，不因頁面重新載入而自動播放。
+        isEnded = true;
+        [container, guideBackground, person].forEach(element => element.classList.add("hidden"));
+    } else {
+        showNextDialog();
+    }
     // 全畫面推進引導：不要在容器上另掛 click，避免重複跳句。
     // NAV、表單、音樂、支持/原聲帶彈窗與任何原生互動控制都應保留自己的事件。
     document.addEventListener("click", event => {
@@ -251,7 +269,11 @@ if (container && person && guideBackground && dialogTextElement && skipButton &&
     person.addEventListener("dragstart", event => event.preventDefault());
     yesButton.addEventListener("click", handleYesClick);
     noButton.addEventListener("click", handleNoClick);
-    document.addEventListener("xingyu:guide-restart", resetDialog);
+    document.addEventListener("xingyu:guide-restart", () => {
+        // 首次對話尚未完整結束前，NAV 的「引導」按鍵不執行任何動作。
+        if (!hasCompletedFirstGuide() || isExiting) return;
+        resetDialog();
+    });
     skipButton.addEventListener("click", event => {
         event.stopPropagation();
         skipDialog();
