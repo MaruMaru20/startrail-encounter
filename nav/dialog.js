@@ -38,10 +38,77 @@ function clearGuideTimers() {
     activeTypingText = null;
 }
 
+
+/* Raido dialogue progressively warms the introduction page without blocking the guide. */
+const guideScriptURL = document.currentScript?.src || location.href;
+const guideBaseURL = new URL(".", guideScriptURL);
+const worldPrefetchURLs = new Set();
+const worldConnection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+
+function scheduleWorldPrefetch(path, as, timeout = 1800) {
+    const href = new URL(path, guideBaseURL).href;
+    if (worldPrefetchURLs.has(href) ||
+        document.querySelector('link[data-xy-world-prefetch][href="' + href + '"]')) return;
+    worldPrefetchURLs.add(href);
+
+    const appendHint = () => {
+        if (document.hidden) return;
+        const link = document.createElement("link");
+        link.rel = "prefetch";
+        link.href = href;
+        if (as) link.as = as;
+        link.fetchPriority = "low";
+        link.dataset.xyWorldPrefetch = "true";
+        document.head.append(link);
+    };
+
+    if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(appendHint, { timeout });
+    } else {
+        window.setTimeout(appendHint, Math.min(timeout, 500));
+    }
+}
+
+function preloadWorldShell() {
+    // First stage: the lightweight page shell and its render-critical resources.
+    scheduleWorldPrefetch("world.html", "document");
+    [
+        ["world.css", "style"],
+        ["world.js", "script"],
+        ["nav.css", "style"],
+        ["nav-a-plus.css", "style"],
+        ["nav.js", "script"],
+        ["offline-icons.css", "style"]
+    ].forEach(([path, as]) => scheduleWorldPrefetch(path, as));
+}
+
+function preloadWorldMap() {
+    // The map document contains large embedded art. Warm it only on suitable connections.
+    const connectionType = String(worldConnection?.effectiveType || "").toLowerCase();
+    const downlink = Number(worldConnection?.downlink || 0);
+    const isMobile = matchMedia("(max-width: 700px)").matches ||
+        /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (worldConnection?.saveData ||
+        /slow-2g|2g|3g/.test(connectionType) ||
+        (downlink > 0 && downlink < 2) ||
+        (navigator.deviceMemory && navigator.deviceMemory < 2) ||
+        (isMobile && !worldConnection)) return;
+
+    // Second stage: start the large map download after the conversation has progressed.
+    scheduleWorldPrefetch("world-map.html", "document", 2600);
+}
+
+function preloadWorldForRaido(lineNumber) {
+    if (lineNumber >= 1) preloadWorldShell();
+    if (lineNumber >= 3) preloadWorldMap();
+}
+
 function typeText(text) {
     clearInterval(typingTimer);
     typingTimer = null;
     activeTypingText = text;
+    preloadWorldForRaido(currentDialogIndex);
     dialogTextElement.textContent = "";
     let i = 0;
     typingTimer = setInterval(() => {

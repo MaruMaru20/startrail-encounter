@@ -39,7 +39,8 @@
   mount.innerHTML = `<header class="site-header">
     <div class="site-header-inner">
       <a class="site-brand" href="${route('../index.html')}" aria-label="返回星遇入口頁">
-        <img src="${route('img/LOGO4.webp')}" alt="星遇 LOGO"
+        <img src="${route('img/LOGO4.webp')}" alt="星遇 LOGO" width="192" height="136"
+          decoding="async" fetchpriority="high"
           onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
         <span class="site-brand-fallback">星遇</span>
       </a>
