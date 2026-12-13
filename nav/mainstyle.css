@@ -847,6 +847,7 @@ body[data-page="main"] > .container .dialog-container {
   transition: opacity 220ms ease-out;
 }
 
+
 /* V28 — Raido's broken-radio materialization is a one-time first-entry effect.
    Replaying the guide never replays the signal noise. */
 body[data-page="main"] > .person::before,

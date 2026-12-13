@@ -2,8 +2,20 @@
 (() => {
   const header = document.querySelector('#site-nav .site-header');
   const frame = document.querySelector('#atlas');
+  const loading = document.querySelector('#atlas-loading');
   const sync = () => document.documentElement.style.setProperty('--bar-height', header.offsetHeight + 'px');
   sync();
+
+  // The iframe load event fires after its embedded map document and image
+  // resources have loaded. Do not inspect contentDocument: local-file mode
+  // can treat sibling file URLs as opaque origins.
+  frame?.addEventListener('load', () => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      frame.classList.add('is-ready');
+      loading?.classList.add('is-hidden');
+    }));
+  });
+
   new ResizeObserver(sync).observe(header);
   function toggleAudio() {
     document.getElementById('audioPlayer').classList.toggle('xy-player-visible');

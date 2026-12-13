@@ -9,7 +9,10 @@
     <script src="world.js" defer></script>
     <link rel="stylesheet" href="world-ui-legacy.css">
     <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="nav-a-plus.css" data-xy-nav-a-plus>
 
+    <link rel="preload" href="img/LOGO4.webp" as="image" fetchpriority="high">
+    <link rel="preload" href="world-map-preview.webp" as="image" fetchpriority="high">
     <title>介紹</title>
     <link rel="stylesheet" href="offline-icons.css">
 </head>
@@ -80,6 +83,9 @@
     <source id="audioSource" src="music/03.Fight fighters.opus" type="audio/ogg; codecs=opus">
     Your browser does not support the audio element.
 </audio>
-    <iframe id="atlas" title="星遇世界地圖與角色介紹" src="world-map.html"></iframe>
+    <div id="atlas-loading" aria-hidden="true">
+      <img src="world-map-preview.webp" alt="" draggable="false">
+    </div>
+    <iframe id="atlas" title="星遇世界地圖與角色介紹" src="world-map.html" loading="eager" fetchpriority="high"></iframe>
 </body>
 </html>

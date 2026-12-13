@@ -115,6 +115,7 @@ function preloadWorldShell() {
         ["world.css", "style"],
         ["world.js", "script"],
         ["nav.css", "style"],
+        ["nav-a-plus.css", "style"],
         ["nav.js", "script"],
         ["offline-icons.css", "style"]
     ].forEach(([path, as]) => scheduleWorldPrefetch(path, as));
