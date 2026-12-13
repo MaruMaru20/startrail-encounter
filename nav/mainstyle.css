@@ -846,3 +846,128 @@ body[data-page="main"] > .container .dialog-container {
   opacity: 1;
   transition: opacity 220ms ease-out;
 }
+
+/* V28 — Raido's broken-radio materialization is a one-time first-entry effect.
+   Replaying the guide never replays the signal noise. */
+body[data-page="main"] > .person::before,
+body[data-page="main"] > .person::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: none;
+    pointer-events: none;
+    -webkit-mask-image: url("img/Raido lk.webp");
+    mask-image: url("img/Raido lk.webp");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+body[data-page="main"] > .person.xy-raido-signal-intro {
+    animation: xyRaidoSignalIn 2.75s cubic-bezier(.2,.8,.2,1) both;
+    clip-path: inset(0 0 0 0);
+    will-change: opacity, transform, filter, clip-path;
+}
+body[data-page="main"] > .person.xy-raido-signal-intro img {
+    position: relative;
+    z-index: 1;
+    animation: xyRaidoImageDecode 2.75s steps(1, end) both;
+}
+body[data-page="main"] > .person.xy-raido-signal-intro::before,
+body[data-page="main"] > .person.xy-raido-signal-intro::after {
+    display: block;
+}
+body[data-page="main"] > .person.xy-raido-signal-intro::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 118px 118px;
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: xyRaidoNoiseBurst 2.75s steps(1, end) both;
+}
+body[data-page="main"] > .person.xy-raido-signal-intro::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0 5px,
+        rgba(173, 231, 255, .48) 5px 6px,
+        transparent 6px 10px
+    );
+    opacity: 0;
+    animation: xyRaidoScanBurst 2.75s steps(1, end) both;
+}
+/* Lock the clean portrait after the first signal; this also prevents replay on re-listen. */
+body[data-page="main"] > .person.xy-raido-signal-done:not(.xy-guide-exiting):not(.hidden) {
+    animation: none;
+    opacity: 1;
+    clip-path: none;
+    filter: none;
+    will-change: auto;
+}
+body[data-page="main"] > .person.xy-raido-signal-done:not(.xy-guide-exiting) img {
+    animation: none;
+    filter: none;
+}
+body[data-page="main"] > .person.xy-raido-signal-done::before,
+body[data-page="main"] > .person.xy-raido-signal-done::after {
+    display: none;
+    animation: none;
+    opacity: 0;
+}
+@keyframes xyRaidoSignalIn {
+    0%   { opacity: 0; clip-path: inset(0 0 100% 0); transform: translate3d(10px,0,0) skewX(-2deg); filter: blur(8px) contrast(2) saturate(.25); }
+    8%   { opacity: .28; clip-path: inset(0 0 88% 0); transform: translate3d(-8px,0,0) skewX(2deg); }
+    13%  { opacity: .92; clip-path: inset(9% 0 75% 0); transform: translate3d(7px,0,0); }
+    18%  { opacity: .32; clip-path: inset(0 0 65% 0); transform: translate3d(-5px,0,0) skewX(-1deg); }
+    26%  { opacity: .96; clip-path: inset(0 0 42% 0); transform: translate3d(5px,0,0); }
+    31%  { opacity: .46; clip-path: inset(0 0 48% 0); transform: translate3d(-3px,0,0); }
+    39%  { opacity: .96; clip-path: inset(0 0 10% 0); transform: translate3d(2px,0,0); filter: blur(1.5px) contrast(1.45) saturate(.8); }
+    45%  { opacity: .72; clip-path: inset(0 0 0 0); transform: translate3d(-2px,0,0); }
+    53%, 100% { opacity: 1; clip-path: inset(0 0 0 0); transform: none; filter: none; }
+}
+@keyframes xyRaidoImageDecode {
+    0%, 13% { filter: grayscale(1) contrast(2.2) brightness(1.5) drop-shadow(3px 0 rgba(103,226,255,.85)) drop-shadow(-3px 0 rgba(255,91,126,.72)); }
+    18% { filter: grayscale(.7) contrast(1.9) brightness(1.25) drop-shadow(-4px 0 rgba(103,226,255,.8)) drop-shadow(3px 0 rgba(255,91,126,.65)); }
+    31% { filter: grayscale(.35) contrast(1.7) brightness(1.2) drop-shadow(2px 0 rgba(103,226,255,.65)); }
+    45% { filter: contrast(1.35) saturate(.8) drop-shadow(-2px 0 rgba(103,226,255,.45)); }
+    53%, 100% { filter: none; }
+}
+@keyframes xyRaidoNoiseBurst {
+    0%, 5%, 60%, 100% { opacity: 0; }
+    8%, 13%, 26%, 39% { opacity: .82; background-position: 0 0; }
+    18%, 31%, 45% { opacity: .5; background-position: 31px -17px; }
+    52% { opacity: .12; background-position: -23px 19px; }
+}
+@keyframes xyRaidoScanBurst {
+    0%, 6%, 58%, 100% { opacity: 0; }
+    9%, 14%, 27%, 40% { opacity: .7; }
+    19%, 32%, 46% { opacity: .32; }
+    53% { opacity: .08; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="main"] > .person.xy-raido-signal-intro {
+        animation: xyRaidoReducedIn .45s ease-out both;
+        clip-path: none;
+        filter: none;
+        will-change: auto;
+    }
+    body[data-page="main"] > .person.xy-raido-signal-intro img {
+        animation: none;
+        filter: none;
+    }
+    body[data-page="main"] > .person.xy-raido-signal-intro::before,
+    body[data-page="main"] > .person.xy-raido-signal-intro::after {
+        display: none;
+        animation: none;
+    }
+}
+@keyframes xyRaidoReducedIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Do not flash the completed guide when returning from the introduction page. */
+html.xy-guide-already-completed body[data-page="main"] > .container,
+html.xy-guide-already-completed body[data-page="main"] > .main-dialog-background,
+html.xy-guide-already-completed body[data-page="main"] > .person {
+    animation: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}

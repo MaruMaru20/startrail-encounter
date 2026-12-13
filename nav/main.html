@@ -3,6 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+    try {
+      if (localStorage.getItem("xingyu-raido-guide-completed-v2") === "1") {
+        document.documentElement.classList.add("xy-guide-already-completed");
+      }
+    } catch (_) {}
+    </script>
     <title>星遇</title>
     <link rel="shortcut icon" href="../img/favicon.jpg" type="image/x-icon">
     <link rel="icon" href="../img/favicon.jpg">
