@@ -129,6 +129,31 @@
 @media (prefers-reduced-motion: reduce) { .xy-modal[open] { transition-duration: .01ms; } }
 /* Audio controls consistent across page types, without moving the main page player. */
 .xy-main-audio-control, .xy-world-audio-control { position: fixed; z-index: 550; pointer-events: auto; }
+/* Main-page music switch: fixed below NAV and kept above the full-screen welcome panel. */
+body[data-page="main"] .xy-main-audio-control {
+  top: calc(var(--nav-height) + 12px);
+  left: 16px;
+  z-index: 950;
+}
+body[data-page="main"] .xy-main-audio-control button {
+  min-width: 116px;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid rgba(205,232,255,.82);
+  border-radius: 8px;
+  background: rgba(11,27,46,.82);
+  color: #fff;
+  font: 600 12px/1.3 "Segoe UI", sans-serif;
+  letter-spacing: .04em;
+  box-shadow: 0 3px 14px rgba(0,0,0,.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+body[data-page="main"] .xy-main-audio-control button:hover {
+  background: rgba(34,67,96,.94);
+  border-color: #d9f3ff;
+}
+
 .xy-main-audio-control button, .xy-world-audio-control button { border: 1px solid rgba(255,255,255,.7); border-radius: 6px; color: white; background: rgba(13,32,53,.7); padding: 4px 7px; cursor: pointer; font: 500 11px/1.3 sans-serif; }
 body[data-page="main"] #player.xy-audio-hidden { display: none; }
 body[data-page="world"] #audioPlayer { position: fixed; top: calc(var(--nav-height) + 54px); left: 16px; max-width: calc(100vw - 32px); display: none; transform: none; opacity: .85; z-index: 550; }
