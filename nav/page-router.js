@@ -112,7 +112,41 @@
         }
     }, true);
 
+    function patchWorldMapInteractions() {
+        let mapDocument;
+        try {
+            mapDocument = frame.contentDocument;
+        } catch (_) {
+            return;
+        }
+
+        const pins = mapDocument?.getElementById('pins');
+        if (!pins || pins.dataset.xyPointerFix === '1') return;
+
+        // The map's drag handler listens on #viewport. Keep pin clicks out of that
+        // pointerdown bubble path so a tiny hand movement cannot turn a click into a drag.
+        const style = mapDocument.createElement('style');
+        style.id = 'xy-world-map-pointer-fix';
+        style.textContent = [
+            '#pins { pointer-events: auto !important; }',
+            '#pins.off { pointer-events: none !important; }',
+            '#pins .pin { pointer-events: auto !important; touch-action: manipulation; cursor: pointer; }',
+            '#pins.off .pin { pointer-events: none !important; }'
+        ].join('\\n');
+        mapDocument.head.append(style);
+
+        pins.addEventListener('pointerdown', event => {
+            if (!event.target.closest?.('.pin')) return;
+            event.stopPropagation();
+            // The original map also uses this signal to close the mobile NAV/auth overlay.
+            try { frame.contentWindow.parent.postMessage('world:focus', '*'); } catch (_) {}
+        });
+
+        pins.dataset.xyPointerFix = '1';
+    }
+
     frame.addEventListener('load', () => {
+        patchWorldMapInteractions();
         requestAnimationFrame(() => requestAnimationFrame(() => {
             frame.classList.add('is-ready');
             loading.classList.add('is-hidden');

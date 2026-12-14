@@ -62,8 +62,8 @@ body.xy-post-guide-open #player {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
     grid-template-rows: minmax(0, 1.08fr) minmax(0, .92fr);
     gap: clamp(12px, 1.15vw, 18px);
-    width: 100%;
-    max-width: none;
+    width: min(100%, 1760px);
+    max-width: 1760px;
     height: 100%;
     min-height: 0;
     margin: 0 auto;
@@ -213,26 +213,124 @@ body.xy-post-guide-open #player {
 .xy-post-card-foot i { color: var(--xy-post-lilac); font-style: normal; }
 
 .xy-post-card--launch {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding: clamp(22px, 2.2vw, 32px) clamp(22px, 2.4vw, 36px);
     background:
-        radial-gradient(circle at 86% 16%, rgba(168, 232, 240, .065), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(168, 232, 240, .09), transparent 42%),
+        radial-gradient(circle at 10% 100%, rgba(229, 195, 142, .055), transparent 48%),
         linear-gradient(145deg, rgba(26, 48, 70, .27), rgba(14, 24, 46, .18));
     animation-delay: .16s;
 }
+.xy-post-card--launch > :not(.xy-post-launch-orbit) {
+    position: relative;
+    z-index: 1;
+}
+.xy-post-launch-orbit {
+    position: absolute;
+    top: -68px;
+    right: -38px;
+    width: clamp(150px, 15vw, 205px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(168, 232, 240, .2);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 232, 240, .055), transparent 68%);
+    opacity: .78;
+    pointer-events: none;
+    transform: rotate(-24deg);
+    animation: xyLaunchOrbit 28s linear infinite;
+}
+.xy-post-launch-orbit::before {
+    content: "";
+    position: absolute;
+    inset: 22px -16px;
+    border: 1px solid rgba(201, 186, 255, .18);
+    border-radius: 50%;
+    transform: rotate(54deg);
+}
+.xy-post-launch-orbit::after {
+    content: "";
+    position: absolute;
+    top: 47%;
+    left: 47%;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #a8e8f0 42%, rgba(168, 232, 240, .12) 75%);
+    box-shadow: 0 0 18px rgba(168, 232, 240, .42), 0 0 42px rgba(168, 232, 240, .13);
+}
+.xy-post-launch-orbit .xy-orbit-ring {
+    position: absolute;
+    inset: 35px -8px;
+    border: 1px solid rgba(229, 195, 142, .18);
+    border-radius: 50%;
+    transform: rotate(-42deg);
+}
+.xy-post-launch-orbit .xy-orbit-star {
+    position: absolute;
+    top: 17%;
+    left: 24%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #f2e2c6;
+    box-shadow: 0 0 12px rgba(229, 195, 142, .9);
+    animation: xyLaunchStarPulse 2.8s ease-in-out infinite;
+}
+.xy-post-launch-orbit .xy-orbit-dot {
+    position: absolute;
+    right: 15%;
+    bottom: 23%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #c9baff;
+    box-shadow: 0 0 10px rgba(201, 186, 255, .75);
+}
+@keyframes xyLaunchOrbit { to { transform: rotate(336deg); } }
+@keyframes xyLaunchStarPulse { 50% { opacity: .35; transform: scale(.72); } }
 .xy-post-card--launch .xy-post-kicker { color: var(--xy-post-gold); }
 .xy-post-card--launch h2 {
     font-size: clamp(28px, 2.8vw, 40px);
     letter-spacing: .12em;
 }
 .xy-post-launch-copy {
-    max-width: none;
-    margin: 10px 0 20px;
+    max-width: 38ch;
+    margin: 10px 0 14px;
     color: var(--xy-post-muted);
-    font-size: clamp(13px, 1.1vw, 16px);
+    font-size: clamp(13px, 1.08vw, 15px);
     line-height: 1.75;
+}
+.xy-post-launch-route {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    margin: 0 0 13px;
+    padding: 10px 0 0;
+    border-top: 1px solid rgba(190, 218, 245, .14);
+    color: rgba(218, 230, 244, .56);
+    font: 600 9px/1.4 "Segoe UI", sans-serif;
+    letter-spacing: .12em;
+}
+.xy-post-launch-route b {
+    margin-left: auto;
+    color: rgba(229, 195, 142, .82);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    white-space: nowrap;
+}
+.xy-post-launch-route-dot {
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a8e8f0;
+    box-shadow: 0 0 9px rgba(168, 232, 240, .65);
 }
 .xy-post-launch-bottom {
     display: flex;
@@ -241,39 +339,73 @@ body.xy-post-guide-open #player {
 }
 .xy-post-start-button {
     position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     width: 100%;
     min-width: 0;
     min-height: 48px;
-    padding: 0 54px;
-    border: 1px solid rgba(235, 214, 176, .72);
-    border-radius: 14px;
-    color: #fff7e9;
-    background: linear-gradient(115deg, rgba(168, 119, 72, .76), rgba(100, 83, 113, .72));
-    box-shadow: 0 9px 24px rgba(0, 0, 0, .14), inset 0 1px rgba(255,255,255,.18);
-    font-size: clamp(18px, 1.5vw, 21px);
-    font-weight: 650;
-    letter-spacing: .16em;
+    padding: 0 15px 0 21px;
+    overflow: hidden;
+    border: 1px solid rgba(235, 214, 176, .62);
+    border-radius: 12px;
+    color: #fff8eb;
+    background:
+        linear-gradient(105deg, rgba(166, 125, 79, .3), rgba(111, 112, 151, .22) 62%, rgba(105, 161, 180, .2));
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .12), inset 0 1px rgba(255,255,255,.16);
+    font-size: clamp(19px, 1.65vw, 22px);
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-align: left;
     cursor: pointer;
-    transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    transition: transform .22s ease, filter .22s ease, border-color .22s ease, box-shadow .22s ease;
 }
+.xy-post-start-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(105deg, transparent 18%, rgba(255,255,255,.15) 49%, transparent 78%);
+    transform: translateX(-110%);
+    transition: transform .65s ease;
+    pointer-events: none;
+}
+.xy-post-start-button > span,
+.xy-post-start-button > b { position: relative; z-index: 1; }
+.xy-post-start-button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+    border-color: rgba(245, 224, 188, .86);
+    box-shadow: 0 11px 26px rgba(0, 0, 0, .18), 0 0 20px rgba(229, 195, 142, .12);
+}
+.xy-post-start-button:hover::before { transform: translateX(110%); }
 .xy-post-start-button:hover {
     transform: translateY(-2px);
     filter: brightness(1.12);
     box-shadow: 0 12px 26px rgba(0, 0, 0, .2), 0 0 18px rgba(229, 195, 142, .1);
 }
 .xy-post-start-button b {
-    position: absolute;
-    right: clamp(18px, 2vw, 28px);
+    display: grid;
+    place-items: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(245, 224, 188, .38);
+    border-radius: 50%;
     color: #f3dfbd;
-    font-size: 23px;
+    font-size: 18px;
     font-weight: 400;
+    letter-spacing: 0;
+    transition: transform .22s ease, background .22s ease;
+}
+.xy-post-start-button:hover b {
+    transform: translate(2px, -1px);
+    background: rgba(245, 224, 188, .1);
 }
 .xy-post-launch-feedback {
     min-height: 0;
-    margin: 0;
+    margin: 7px 0 0;
     color: var(--xy-post-ice);
     font-size: 11px;
     line-height: 1.5;
@@ -461,3 +593,14 @@ body.xy-world-route-active > .LinkThree {
     }
     .xy-post-intel-message p.is-typing::after { animation: none; }
 }
+
+/* Replay the Raido guide over the still-visible hub; NAV stays above both. */
+body.xy-guide-replaying > .main-dialog-background { z-index: 605 !important; }
+body.xy-guide-replaying > .person { z-index: 610 !important; }
+body.xy-guide-replaying > .container { z-index: 620 !important; }
+body.xy-guide-replaying > #dialog-buttons { z-index: 630 !important; }
+
+/* The world map iframe is an interactive surface; its loading art must never eat input. */
+#xy-world-route { pointer-events: auto; }
+#atlas { pointer-events: auto; }
+#atlas-loading { pointer-events: none; }

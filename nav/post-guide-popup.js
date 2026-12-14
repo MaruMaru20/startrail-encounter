@@ -47,7 +47,7 @@
     }
 
     function showPopup() {
-        if (!hasCompletedGuide()) return;
+        if (!hasCompletedGuide() || document.body.classList.contains('xy-world-route-active')) return;
         root.hidden = false;
         root.setAttribute('aria-hidden', 'false');
         root.classList.remove('is-suspended');
@@ -56,16 +56,24 @@
         startIntelTypewriter();
     }
 
-    function suspendPopup() {
+    function startGuideReplay() {
         isGuideReplaying = true;
-        root.setAttribute('aria-hidden', 'true');
-        root.classList.add('is-suspended');
-        document.body.classList.remove('xy-post-guide-open');
+        document.body.classList.add('xy-guide-replaying');
+        // 接待站保留在畫面上；引導人物與對話層會顯示在卡片前方。
+        if (!document.body.classList.contains('xy-world-route-active')) showPopup();
+    }
+
+    function finishGuideReplay() {
+        isGuideReplaying = false;
+        document.body.classList.remove('xy-guide-replaying');
+        if (!document.body.classList.contains('xy-world-route-active')) showPopup();
     }
 
     function routeChanged(event) {
         const route = event.detail?.route;
         if (route === 'world') {
+            isGuideReplaying = false;
+            document.body.classList.remove('xy-guide-replaying');
             root.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('xy-post-guide-open');
             return;
@@ -80,11 +88,8 @@
         startFeedback.textContent = '遊戲入口尚未接通，正式開放後將從這裡進入。';
     });
 
-    document.addEventListener('xingyu:guide-restart', suspendPopup);
-    document.addEventListener('xingyu:guide-completed', () => {
-        isGuideReplaying = false;
-        showPopup();
-    });
+    document.addEventListener('xingyu:guide-restart', startGuideReplay);
+    document.addEventListener('xingyu:guide-completed', finishGuideReplay);
     document.addEventListener('xingyu:route-change', routeChanged);
 
     function syncFromSavedGuideState() {
