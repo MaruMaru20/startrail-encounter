@@ -132,24 +132,9 @@
 
     <!-- 首頁引導完成後的全畫面旅人接待站；背景城市動畫持續播放。 -->
     <section id="xy-post-guide" class="xy-post-guide" role="dialog" aria-modal="true"
-        aria-labelledby="xy-post-guide-title" aria-describedby="xy-post-guide-description"
-        aria-hidden="true" hidden>
-        <header class="xy-post-guide-topbar">
-            <div class="xy-post-guide-brand">
-                <span class="xy-post-guide-sigil" aria-hidden="true">✧</span>
-                <div>
-                    <p class="xy-post-guide-eyebrow">DEVIEN PORT · ARRIVAL TERMINAL</p>
-                    <h1 id="xy-post-guide-title">旅人接待站</h1>
-                </div>
-            </div>
-            <p id="xy-post-guide-description" class="xy-post-guide-status">
-                <span class="xy-post-guide-status-dot" aria-hidden="true"></span>
-                路標已接入系統
-            </p>
-            <button type="button" class="xy-post-guide-dismiss" id="xy-post-guide-dismiss">
-                稍後再說 <span aria-hidden="true">↗</span>
-            </button>
-        </header>
+        aria-label="首頁旅人接待站" aria-hidden="true" hidden>
+        <button type="button" class="xy-post-guide-dismiss" id="xy-post-guide-dismiss"
+            aria-label="關閉接待站"><span aria-hidden="true">×</span></button>
 
         <div class="xy-post-guide-grid">
             <section class="xy-post-card xy-post-card--updates" aria-labelledby="xy-post-updates-title">
@@ -198,10 +183,9 @@
             <section class="xy-post-card xy-post-card--launch" aria-labelledby="xy-post-launch-title">
                 <div class="xy-post-launch-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
                 <p class="xy-post-kicker">YOUR JOURNEY BEGINS</p>
-                <h2 id="xy-post-launch-title">開始遊戲</h2>
+                <h2 id="xy-post-launch-title">啟程入口</h2>
                 <p class="xy-post-launch-copy">越過港口的邊界，踏上屬於你的旅程。</p>
                 <div class="xy-post-launch-bottom">
-                    <span class="xy-post-launch-note"><i aria-hidden="true"></i> 冒險入口準備中</span>
                     <button type="button" id="xy-post-start" class="xy-post-start-button">
                         <span>開始遊戲</span><b aria-hidden="true">↗</b>
                     </button>
