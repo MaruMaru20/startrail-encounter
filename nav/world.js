@@ -18,7 +18,11 @@
 
   new ResizeObserver(sync).observe(header);
   function toggleAudio() {
-    document.getElementById('audioPlayer').classList.toggle('xy-player-visible');
+    if (window.XingYuAudio?.toggleVisibility) {
+      window.XingYuAudio.toggleVisibility();
+      return;
+    }
+    document.getElementById('player')?.classList.toggle('xy-audio-hidden');
   }
   document.addEventListener('keydown', e => {
     if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 's' && !e.target.closest('input,textarea,select,[contenteditable]')) toggleAudio();

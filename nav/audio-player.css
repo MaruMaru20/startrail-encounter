@@ -1,0 +1,44 @@
+/* Shared audio controls for main guide and world introduction pages. */
+body[data-page="world"] .xy-main-audio-control {
+    position: fixed;
+    left: 16px;
+    top: calc(var(--nav-height, 87px) + 12px);
+    width: min(300px, calc(100vw - 32px));
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    z-index: 720;
+    pointer-events: auto;
+}
+body[data-page="world"] .xy-main-audio-control button {
+    box-sizing: border-box;
+    width: auto;
+    min-height: 29px;
+    padding: 5px 10px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 6px;
+    color: white;
+    background: rgba(13,32,53,.7);
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+}
+body[data-page="world"] #player {
+    position: fixed;
+    left: 16px;
+    top: calc(var(--nav-height, 87px) + 49px);
+    width: min(300px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    height: 54px;
+    opacity: .9;
+    z-index: 719;
+}
+body[data-page="world"] #player.xy-audio-hidden { display: none; }
+@media (max-width: 700px) {
+    body[data-page="world"] .xy-main-audio-control { left: 12px; }
+    body[data-page="world"] #player {
+        left: 12px;
+        width: min(300px, calc(100vw - 24px));
+    }
+}

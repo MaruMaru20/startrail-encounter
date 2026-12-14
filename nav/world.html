@@ -7,9 +7,11 @@
     <link rel="stylesheet" href="world.css">
     <link rel="shortcut icon" href="../img/favicon.jpg" type="image/x-icon">
     <script src="world.js" defer></script>
+    <script src="audio-player.js" defer></script>
     <link rel="stylesheet" href="world-ui-legacy.css">
     <link rel="stylesheet" href="nav.css">
     <link rel="stylesheet" href="nav-a-plus.css" data-xy-nav-a-plus>
+    <link rel="stylesheet" href="audio-player.css">
 
     <link rel="preload" href="img/LOGO4.webp" as="image" fetchpriority="high">
     <link rel="preload" href="world-map-preview.webp" as="image" fetchpriority="high">
@@ -79,10 +81,13 @@
             </form>
         </div>       
     </div>
-    <audio id="audioPlayer" controls >
-    <source id="audioSource" src="music/03.Fight fighters.opus" type="audio/ogg; codecs=opus">
-    Your browser does not support the audio element.
-</audio>
+    <div id="xy-main-audio-control" class="xy-main-audio-control">
+      <button type="button" id="xy-main-audio-toggle" aria-controls="player" aria-expanded="false">♫ 顯示播放器</button>
+    </div>
+    <audio id="player" class="xy-audio-hidden" controls preload="metadata">
+      <source src="music/01.Welcome to my world.opus" type="audio/ogg; codecs=opus">
+      Your browser does not support the audio element.
+    </audio>
     <div id="atlas-loading" aria-hidden="true">
       <img src="world-map-preview.webp" alt="" draggable="false">
     </div>
