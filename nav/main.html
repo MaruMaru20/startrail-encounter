@@ -232,12 +232,37 @@
     </section>
 
 <div id="xy-main-audio-control" class="xy-main-audio-control">
-    <button type="button" id="xy-main-audio-toggle" aria-controls="player" aria-expanded="false">♫ 顯示播放器</button>
+    <button type="button" id="xy-main-audio-toggle" aria-controls="player" aria-pressed="false">♫ 音樂：關閉</button>
 </div>
-<audio id="player" class="xy-audio-hidden" controls autoplay preload="metadata">
+<audio id="player" class="xy-audio-hidden" autoplay preload="metadata">
     <source src="music/01.Welcome to my world.opus" type="audio/ogg; codecs=opus">
     您的瀏覽器不支援音頻播放。
 </audio>
+<script>
+(() => {
+    const audio = document.getElementById('player');
+    const button = document.getElementById('xy-main-audio-toggle');
+    if (!audio || !button) return;
+    const syncAudioButton = () => {
+        const playing = !audio.paused && !audio.ended;
+        button.textContent = playing ? '♫ 音樂：開啟' : '♫ 音樂：關閉';
+        button.setAttribute('aria-pressed', String(playing));
+    };
+    button.addEventListener('click', async () => {
+        if (audio.paused || audio.ended) {
+            try { await audio.play(); }
+            catch (_) { button.textContent = '♫ 點擊開啟音樂'; }
+        } else {
+            audio.pause();
+        }
+        syncAudioButton();
+    });
+    audio.addEventListener('play', syncAudioButton);
+    audio.addEventListener('pause', syncAudioButton);
+    audio.addEventListener('ended', syncAudioButton);
+    syncAudioButton();
+})();
+</script>
 
 </body>
 <script></script>
