@@ -85,7 +85,7 @@
 
     startButton?.addEventListener('click', () => {
         if (!startFeedback) return;
-        startFeedback.textContent = '遊戲入口尚未接通，正式開放後將從這裡進入。';
+        startFeedback.textContent = '遊戲入口尚未開放，開放後將從德維恩港啟程。';
     });
 
     document.addEventListener('xingyu:guide-restart', startGuideReplay);

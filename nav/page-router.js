@@ -132,7 +132,7 @@
             '#pins.off { pointer-events: none !important; }',
             '#pins .pin { pointer-events: auto !important; touch-action: manipulation; cursor: pointer; }',
             '#pins.off .pin { pointer-events: none !important; }'
-        ].join('\\n');
+        ].join(String.fromCharCode(10));
         mapDocument.head.append(style);
 
         pins.addEventListener('pointerdown', event => {
