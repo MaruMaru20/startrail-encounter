@@ -489,3 +489,100 @@ body[data-page="main"].xy-post-guide-open { overflow: hidden; }
         transition: none !important;
     }
 }
+
+
+/* 星遇入口：三顆原有 CSS 星球緩慢移動，按鈕文字保持正中央。 */
+.xy-post-launch-orbit span {
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    offset-anchor: center;
+    offset-rotate: 0deg;
+    offset-path: ellipse(45% 43% at 50% 50%);
+    will-change: offset-distance;
+}
+.xy-post-launch-orbit span:nth-child(1) { animation: xyGateParticleOne 30s linear infinite !important; }
+.xy-post-launch-orbit span:nth-child(2) { animation: xyGateParticleTwo 38s linear infinite !important; }
+.xy-post-launch-orbit span:nth-child(3) { animation: xyGateParticleThree 46s linear infinite !important; }
+@keyframes xyGateParticleOne { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes xyGateParticleTwo { from { offset-distance: 34%; } to { offset-distance: 134%; } }
+@keyframes xyGateParticleThree { from { offset-distance: 69%; } to { offset-distance: 169%; } }
+
+.xy-post-launch-bottom { display: flex !important; justify-content: center !important; align-items: center !important; }
+.xy-post-start-button {
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    text-align: center !important; min-width: 164px;
+}
+.xy-post-start-button .xy-post-start-label {
+    display: block; width: 100%; margin: 0; text-align: center !important;
+    white-space: nowrap; letter-spacing: .14em; line-height: 1.35;
+}
+.xy-post-start-button:disabled { cursor: default; opacity: .82; }
+
+.xy-post-guide-toggle {
+    position: fixed; top: 22px; right: 24px; z-index: 10050;
+    width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+    border: 1px solid rgba(210,235,255,.42); border-radius: 50%;
+    color: rgba(241,249,255,.96); background: rgba(13,28,55,.48);
+    box-shadow: 0 4px 22px rgba(0,0,0,.2), inset 0 0 14px rgba(185,225,255,.08);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    cursor: pointer; transition: background .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.xy-post-guide-toggle:hover {
+    background: rgba(67,103,145,.62); border-color: rgba(224,244,255,.8);
+    box-shadow: 0 0 24px rgba(155,211,255,.28), inset 0 0 16px rgba(185,225,255,.14);
+}
+.xy-post-guide-toggle:focus-visible { outline: 2px solid rgba(220,242,255,.95); outline-offset: 4px; }
+.xy-post-guide-toggle-icon {
+    display: block; font: 300 32px/1 Arial,sans-serif;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.xy-post-guide-toggle[aria-expanded="true"] .xy-post-guide-toggle-icon { transform: rotate(45deg); }
+@media (max-width: 860px) {
+    .xy-post-guide-toggle { top: 14px; right: 14px; width: 40px; height: 40px; }
+    .xy-post-guide-toggle-icon { font-size: 29px; }
+}
+
+/* 港口情報：最多三行，逐字輸入，每十秒新增一條。 */
+.xy-post-intel-feed {
+    display: grid !important; grid-template-columns: 2px minmax(0,1fr) !important;
+    column-gap: 14px !important; align-items: stretch !important; width: 100%;
+    min-height: 118px; margin: 16px 0; overflow: hidden;
+}
+.xy-post-intel-feed > .xy-post-intel-line { grid-column: 1; grid-row: 1; min-height: 100%; }
+.xy-post-intel-list {
+    grid-column: 2; grid-row: 1; display: flex !important; flex-direction: column !important;
+    align-items: stretch; gap: 9px !important; min-width: 0; width: 100%; min-height: 100%;
+    margin: 0; padding: 0; list-style: none;
+}
+.xy-post-intel-item {
+    display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: baseline;
+    column-gap: 10px; flex: 0 0 auto; width: 100%; min-height: 26px; box-sizing: border-box;
+    opacity: 1; transform: translateY(0);
+    transition: opacity 420ms ease, transform 450ms cubic-bezier(.2,.75,.25,1);
+}
+.xy-post-intel-item.is-entering { opacity: 0; transform: translateY(14px); }
+.xy-post-intel-item.is-leaving { opacity: 0; transform: translateY(-16px); }
+.xy-post-intel-item .xy-post-intel-category {
+    white-space: nowrap; align-self: start; margin-top: .18em;
+    color: rgba(168,232,240,.9); font: 600 9px/1.35 "Segoe UI",sans-serif; letter-spacing: .16em;
+}
+.xy-post-intel-item p {
+    display: block; min-width: 0; min-height: 1.65em; margin: 0;
+    color: rgba(232,239,249,.86); font-size: clamp(13px,1.08vw,15px);
+    line-height: 1.65; overflow-wrap: anywhere;
+}
+.xy-post-intel-item.is-typing p::after {
+    content: "▋"; display: inline-block; margin-left: 2px;
+    opacity: .8; animation: xyIntelCaretBlink .8s steps(1,end) infinite;
+}
+@keyframes xyIntelCaretBlink { 50% { opacity: 0; } }
+@media (max-width: 640px) {
+    .xy-post-intel-list { gap: 7px !important; }
+    .xy-post-intel-item { column-gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .xy-post-intel-item { transition: none !important; }
+    .xy-post-intel-item.is-typing p::after { animation: none; }
+    .xy-post-launch-orbit span { animation: none !important; }
+}

@@ -22,6 +22,8 @@
     <script defer src="desert-city/homepage.bundle.js"></script>
     <script src="dialog.js" defer></script>
     <script src="post-guide-popup.js" defer></script>
+    <script src="data/port-news.js" defer></script>
+    <script src="systems/port-news-system.js" defer></script>
 
     <link rel="stylesheet" href="offline-icons.css">
 </head>
@@ -130,12 +132,14 @@
 
 
 
+    <button type="button" id="xy-post-guide-toggle" class="xy-post-guide-toggle"
+        aria-label="開啟接待站" aria-expanded="false" aria-controls="xy-post-guide">
+        <span class="xy-post-guide-toggle-icon" aria-hidden="true">+</span>
+    </button>
+
     <!-- 首頁引導完成後的全畫面旅人接待站；背景城市動畫持續播放。 -->
     <section id="xy-post-guide" class="xy-post-guide" role="dialog" aria-modal="true"
         aria-label="首頁旅人接待站" aria-hidden="true" hidden>
-        <button type="button" class="xy-post-guide-dismiss" id="xy-post-guide-dismiss"
-            aria-label="關閉接待站"><span aria-hidden="true">×</span></button>
-
         <div class="xy-post-guide-grid">
             <section class="xy-post-card xy-post-card--updates" aria-labelledby="xy-post-updates-title">
                 <div class="xy-post-card-heading">
@@ -187,7 +191,7 @@
                 <p class="xy-post-launch-copy">越過港口的邊界，踏上屬於你的旅程。</p>
                 <div class="xy-post-launch-bottom">
                     <button type="button" id="xy-post-start" class="xy-post-start-button">
-                        <span>開始遊戲</span><b aria-hidden="true">↗</b>
+                        <span class="xy-post-start-label" aria-live="polite">開 始</span>
                     </button>
                 </div>
                 <p class="xy-post-launch-feedback" id="xy-post-start-feedback" role="status" aria-live="polite"></p>
@@ -199,15 +203,12 @@
                         <p class="xy-post-kicker">PORT BULLETIN</p>
                         <h2 id="xy-post-intel-title">港口情報</h2>
                     </div>
-                    <span class="xy-post-intel-stamp" aria-hidden="true">DW</span>
                 </div>
-                <div class="xy-post-intel-message">
+                <div class="xy-post-intel-feed" id="xy-post-intel-feed"
+                     aria-label="港口最新情報" aria-live="polite">
                     <span class="xy-post-intel-line" aria-hidden="true"></span>
-                    <p>白牙導航已接入系統。抵達目的地後，萊多會在城門內與你匯合。</p>
+                    <ol class="xy-post-intel-list" id="xy-post-intel-list"></ol>
                 </div>
-                <a class="xy-post-world-link" href="world.html">
-                    <span>查看德維恩港介紹</span><b aria-hidden="true">→</b>
-                </a>
             </section>
         </div>
     </section>
