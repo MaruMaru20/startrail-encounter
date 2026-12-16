@@ -28,11 +28,16 @@ index.html          外層 shell：iframe + 全站唯一的音樂播放器
   - 直接開 `nav/main.html` 或 `nav/world.html` 會自動改由 `index.html` 載入。
 - **NAV**：`nav/nav.js` 統一產生，主頁與介紹頁共用，不要在各頁重複維護 Header。
 - **2.5D 場景**：頁面實際只載入 `nav/desert-city/homepage.bundle.js`（圖片已內嵌）和 `static-scene.webp`。`nav/desert-city` 裡的其餘檔案是 bundle 的原始碼與素材。
-- **世界地圖**：`nav/world-map.html` 的圖片以 base64 內嵌在檔案中，`nav/img` 裡同名的圖是它的原始檔。
+- **世界地圖**：`nav/world-map.html` 只放程式，圖片放在 `nav/world-map/`。地圖先顯示總覽圖，放大時才載入 3×3 高解析分塊，場景與角色圖在頁面載入完成後於背景預載。`nav/img` 裡同名的圖是較早的原始素材，目前頁面沒有使用。
+  - 2.5D 場景的 `homepage.bundle.js` 則必須維持圖片內嵌：WebGL 貼圖在本機 `file://` 模式下不能讀取一般圖片檔。
 
 ## 更新履歷
 
 ### 2026-12-17
+- 世界地圖加速：把 `world-map.html` 內嵌的 46 張圖拆回 `nav/world-map/` 圖片檔，HTML 從 16MB 降到 35KB。
+  - 介紹頁地圖顯示時間：本機 0.65 秒 → 0.26 秒；20Mbps 網路 9 秒 → 1.2 秒。
+  - 放大分塊恢復「看到哪塊才載入哪塊」；大型動畫（貓貓石、樊亞）在滑到圖釘時才預載。
+  - 樊亞的單次動畫改為線上只下載一次，本機以查詢字串讓動畫每次從頭播放。
 - 清理專案：移除沒有任何頁面使用的舊圖、重複的音樂檔 `music(original)/`、舊播放器頁 `nav/music.html`，以及共用彈窗裡已停用的原聲帶清單。
 - `README.md` 與 `離線複核說明.md` 合併為本檔。
 - 原聲帶改為 iframe 外層共用播放器：跨頁不中斷、毛玻璃透明、可拖曳。
