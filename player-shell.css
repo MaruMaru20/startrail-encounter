@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#08172d}
+#xy-app-frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#08172d}
+.xy-audio-dock{position:fixed;top:92px;left:14px;transition:top .2s ease;z-index:2147483000;font-family:system-ui,"Microsoft JhengHei",sans-serif;color:#eef6ff}
+.xy-audio-launch{transition:transform .2s,border-color .2s,box-shadow .2s;width:48px;height:48px;border:1px solid rgba(198,224,255,.42);border-radius:50%;background:linear-gradient(145deg,rgba(17,43,76,.42),rgba(42,58,91,.36));color:#eaf8ff;font-size:23px;cursor:grab;touch-action:none;-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 8px 26px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.15);backdrop-filter:blur(14px) saturate(140%)}
+.xy-audio-launch:hover{transform:translateY(-2px);border-color:rgba(186,235,255,.8);box-shadow:0 10px 30px rgba(39,111,165,.28)}
+.xy-audio-panel{position:absolute;left:0;top:60px;width:min(340px,calc(100vw - 28px));padding:17px;border:1px solid rgba(183,215,249,.28);border-radius:18px;background:linear-gradient(145deg,rgba(8,24,48,.46),rgba(20,37,67,.38));box-shadow:0 18px 55px rgba(0,0,0,.30),inset 0 1px rgba(255,255,255,.12);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%)}
+.xy-audio-panel[hidden],.xy-audio-dock[hidden]{display:none!important}
+.xy-audio-head{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.xy-audio-head>div{display:grid;gap:3px}
+.xy-audio-kicker{font-size:9px;letter-spacing:.2em;color:#9fdde8}
+.xy-audio-head strong{font-size:16px;letter-spacing:.08em}
+.xy-audio-head button{width:30px;height:30px;border:1px solid rgba(206,225,255,.2);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;font-size:20px;cursor:pointer}
+.xy-audio-track-label,.xy-audio-volume span{display:block;margin:0 0 6px;color:#aebfd6;font-size:11px;letter-spacing:.08em}
+#xy-audio-track{width:100%;height:38px;padding:0 10px;border:1px solid rgba(183,215,249,.25);border-radius:9px;background:rgba(16,39,70,.55);color:#eef6ff;font:inherit;font-size:13px}
+.xy-audio-transport{display:flex;align-items:center;gap:10px;margin:13px 0}
+.xy-audio-transport button{width:34px;height:34px;border:1px solid rgba(183,215,249,.25);border-radius:50%;background:rgba(255,255,255,.06);color:#eaf8ff;cursor:pointer}
+.xy-audio-transport .xy-audio-play{width:42px;height:42px;border-color:rgba(166,225,239,.6);background:linear-gradient(145deg,#b6e7eb,#c9c3f3);color:#14294a;font-weight:800}
+#xy-audio-state{margin-left:auto;color:#b8cce2;font-size:11px}
+.xy-audio-progress{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;gap:7px;color:#aebfd6;font-size:10px;font-variant-numeric:tabular-nums}
+.xy-audio-progress input,.xy-audio-volume input{width:100%;accent-color:#a8e5ed;cursor:pointer}
+.xy-audio-volume{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:8px;margin-top:13px}
+.xy-audio-volume span{margin:0}
+.xy-audio-note{margin:12px 0 0;color:#829ab8;font-size:10px;line-height:1.5}
+@media(max-width:520px){.xy-audio-dock{left:8px}.xy-audio-panel{width:min(320px,calc(100vw - 24px));padding:14px}}
+@media(prefers-reduced-motion:reduce){.xy-audio-launch{transition:none}}
+
+#xy-audio-track option{background:#102746;color:#eef6ff}
+.xy-audio-head strong,.xy-audio-kicker,#xy-audio-state,.xy-audio-progress,.xy-audio-note{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.xy-audio-note{color:#a9bdd6}
+/* 拖曳中：關掉動畫、游標改為抓取；iframe 暫停接收指標，拖過去也不會卡住 */
+.xy-audio-dock.is-dragging{transition:none}
+.xy-audio-dock.is-dragging .xy-audio-launch,.xy-audio-dock.is-dragging .xy-audio-head{cursor:grabbing}
+.xy-audio-dock.is-dragging .xy-audio-launch{transform:scale(1.06)}
+body.xy-dragging #xy-app-frame{pointer-events:none}
+body.xy-dragging{user-select:none;-webkit-user-select:none}
+/* 面板靠右／靠下時自動翻到另一側，避免超出畫面 */
+.xy-audio-dock.flip-x .xy-audio-panel{left:auto;right:0}
+.xy-audio-dock.flip-y .xy-audio-panel{top:auto;bottom:60px}
+/* 不支援毛玻璃的瀏覽器：改回較不透明的底色，確保文字可讀 */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .xy-audio-panel{background:linear-gradient(145deg,rgba(8,24,48,.94),rgba(20,37,67,.92))}
+  .xy-audio-launch{background:linear-gradient(145deg,rgba(17,43,76,.94),rgba(42,58,91,.94))}
+}

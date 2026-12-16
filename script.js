@@ -29,14 +29,12 @@
 
   const enterButton = document.getElementById('submitButton');
   const meteorContainer = document.getElementById('meteor-layer');
-  const audio = document.getElementById('player');
   const status = document.getElementById('entry-status');
   const ballLayer = document.querySelector('.ball-layer');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobileScreen = window.matchMedia('(max-width: 768px)');
   let entering = false;
 
-  if (audio) audio.volume = 0.35;
   // ball.webp 尚未隨檔案提供；若使用者尚未放入，不留下壞圖示。
   if (ballLayer) ballLayer.addEventListener('error', () => { ballLayer.hidden = true; });
 
@@ -258,6 +256,11 @@
       if (entering) return;
       entering = true;
       enterButton.disabled = true;
+      // 外層 shell 持有唯一的 Audio；在這次點擊（使用者手勢）中開始背景音樂。
+      // 用 postMessage，本機 file:// 開啟時也能運作。
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'xingyu:audio', action: 'start-bgm', restart: true }, '*');
+      }
       page?.classList.add('is-warping');
       if (status) status.textContent = '正在穿越星空，前往星遇的世界';
       if (!reducedMotion.matches) beginWarp();
@@ -267,6 +270,10 @@
         if (entering) window.location.assign(NEXT_PAGE);
       }, reducedMotion.matches ? 240 : TRANSITION_MS);
     });
+  }
+
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: 'xingyu:audio', action: 'page', hasNav: false }, '*');
   }
 
   createMeteorShower(meteorContainer);

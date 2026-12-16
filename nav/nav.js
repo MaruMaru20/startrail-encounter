@@ -17,6 +17,19 @@
     document.head.append(theme);
   }
   const pageId = document.body.dataset.page || '';
+  const inShell = window.parent !== window;
+
+  // 沒有透過 index.html（外層 shell）開啟時，自動改由 shell 載入本頁，音樂才能跨頁不中斷。
+  if (!inShell && (pageId === 'main' || pageId === 'world')) {
+    const inner = new URL(location.href).pathname.split('/').slice(-2).join('/');
+    location.replace(route('../index.html') + '?page=' + encodeURIComponent(inner) + location.hash);
+    return;
+  }
+
+  // 與外層 shell 的音樂核心溝通（postMessage；本機 file:// 也可用）
+  const audioCmd = (action, extra) => {
+    if (inShell) window.parent.postMessage(Object.assign({ type: 'xingyu:audio', action }, extra), '*');
+  };
   const pageKey = new URL(location.href).pathname.replace(/\/$/, '').toLowerCase();
 
   const links = [
@@ -38,7 +51,7 @@
 
   mount.innerHTML = `<header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="${route('../index.html')}" aria-label="返回星遇入口頁">
+      <a class="site-brand" href="${route(inShell ? '../entry.html' : '../index.html')}" aria-label="返回星遇入口頁">
         <img src="${route('img/LOGO4.webp')}" alt="星遇 LOGO" width="1536" height="1024" decoding="async" fetchpriority="high"
           onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
         <span class="site-brand-fallback">星遇</span>
@@ -118,8 +131,25 @@
     if (event.matches) toggleMenu(false);
   });
 
-  // 支持／原聲帶仍使用既有共用彈窗模組。
-  let modalPromise;
+  // 原聲帶由最外層 iframe shell 持有；跨頁切換不會重建 Audio。
+  // 回報 NAV 底部位置，讓 ♫ 圖示固定在 NAV BAR 正下方。
+  const reportPage = () => {
+    const header = mount.querySelector('.site-header');
+    const bottom = header ? header.getBoundingClientRect().bottom : NaN;
+    audioCmd('page', { hasNav: true, navBottom: bottom });
+  };
+  reportPage();
+  addEventListener('load', reportPage);
+  addEventListener('resize', reportPage, { passive: true });
+  if (window.ResizeObserver) {
+    const header = mount.querySelector('.site-header');
+    if (header) new ResizeObserver(reportPage).observe(header);
+  }
+  // 若瀏覽器擋下自動播放，使用者在頁面上的第一次點擊會補播背景音樂。
+  document.addEventListener('pointerdown', () => audioCmd('gesture'), { capture: true, passive: true });
+
+  // 支持彈窗使用既有共用彈窗模組。
+  let modalPromise = null;
   function ensureModal() {
     if (window.XingYuModal?.open) return Promise.resolve(window.XingYuModal);
     if (!modalPromise) modalPromise = new Promise((resolve, reject) => {
@@ -211,6 +241,17 @@
         event.preventDefault();
         toggleMenu(false);
         closeLoginWithoutFocus();
+        if (link.dataset.nav === 'soundtrack') {
+          window.XingYuModal?.close?.();
+          if (inShell) { audioCmd('reveal'); return; }
+          const notice = document.createElement('div');
+          notice.className = 'xy-modal-load-error';
+          notice.setAttribute('role', 'alert');
+          notice.textContent = '請從 index.html 開啟網站，原聲帶播放器才能使用。';
+          document.body.append(notice);
+          setTimeout(() => notice.remove(), 4500);
+          return;
+        }
         ensureModal().then(modal => modal.open(link.dataset.nav, link)).catch(error => {
           console.error('XingYu：共用彈窗載入失敗', error);
           const notice = document.createElement('div');

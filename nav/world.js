@@ -17,8 +17,9 @@
   });
 
   new ResizeObserver(sync).observe(header);
+  // 原聲帶在外層 shell；S 鍵與地圖內的音樂按鈕改為開關共用播放器。
   function toggleAudio() {
-    document.getElementById('audioPlayer').classList.toggle('xy-player-visible');
+    if (window.parent !== window) window.parent.postMessage({ type: 'xingyu:audio', action: 'toggle-ui' }, '*');
   }
   document.addEventListener('keydown', e => {
     if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 's' && !e.target.closest('input,textarea,select,[contenteditable]')) toggleAudio();
