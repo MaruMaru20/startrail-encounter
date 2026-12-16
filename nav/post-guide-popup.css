@@ -279,33 +279,112 @@ body[data-page="main"].xy-post-guide-open { overflow: hidden; }
     letter-spacing: .14em;
 }
 .xy-post-card-foot i { color: var(--xy-post-lilac); font-style: normal; }
+
 .xy-post-card--launch {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding: clamp(22px, 2.2vw, 32px) clamp(22px, 2.4vw, 36px);
     background:
-        radial-gradient(circle at 86% 16%, rgba(168, 232, 240, .075), transparent 38%),
-        linear-gradient(145deg, rgba(26, 48, 70, .31), rgba(14, 24, 46, .22));
+        radial-gradient(ellipse at 78% 34%, rgba(168, 232, 240, .11), transparent 43%),
+        radial-gradient(ellipse at 8% 100%, rgba(201, 186, 255, .055), transparent 46%),
+        linear-gradient(145deg, rgba(26, 48, 70, .34), rgba(14, 24, 46, .25));
     animation-delay: .16s;
 }
-.xy-post-card--launch .xy-post-kicker { color: var(--xy-post-gold); }
+.xy-post-card--launch .xy-post-kicker {
+    position: relative;
+    z-index: 2;
+    color: var(--xy-post-gold);
+    letter-spacing: .24em;
+}
 .xy-post-card--launch h2 {
-    font-size: clamp(28px, 2.8vw, 40px);
-    letter-spacing: .12em;
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    color: #f5f4f0;
+    font-size: clamp(30px, 3vw, 43px);
+    font-weight: 650;
+    letter-spacing: .13em;
+    text-shadow: 0 3px 22px rgba(0, 0, 0, .22);
 }
 .xy-post-launch-copy {
-    max-width: none;
-    margin: 10px 0 14px;
-    color: var(--xy-post-muted);
-    font-size: clamp(13px, 1.1vw, 16px);
-    line-height: 1.8;
+    position: relative;
+    z-index: 2;
+    max-width: 30em;
+    margin: 12px 0 22px;
+    color: rgba(221, 231, 244, .82);
+    font-size: clamp(13px, 1.08vw, 15px);
+    line-height: 1.9;
+    letter-spacing: .075em;
+}
+
+/* 星門主視覺：使用既有 HTML 裝飾節點，不影響按鈕事件。 */
+.xy-post-launch-orbit {
+    position: absolute;
+    top: 50%;
+    right: clamp(12px, 4vw, 58px);
+    z-index: 0;
+    width: clamp(142px, 17vw, 218px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(168, 232, 240, .15);
+    border-radius: 50%;
+    opacity: .78;
+    transform: translateY(-56%);
+    pointer-events: none;
+}
+.xy-post-launch-orbit::before,
+.xy-post-launch-orbit::after {
+    content: "";
+    position: absolute;
+    inset: 10%;
+    border: 1px solid rgba(229, 195, 142, .24);
+    border-radius: 50%;
+    transform: rotate(-28deg) scaleX(.72);
+}
+.xy-post-launch-orbit::after {
+    inset: 19%;
+    border-color: rgba(168, 232, 240, .25);
+    transform: rotate(34deg) scaleX(.72);
+}
+.xy-post-launch-orbit span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 8px;
+    height: 8px;
+    border: 1px solid rgba(244, 225, 190, .85);
+    border-radius: 50%;
+    background: #c8e9e9;
+    box-shadow: 0 0 13px rgba(168, 232, 240, .8), 0 0 28px rgba(168, 232, 240, .28);
+    transform: translate(-50%, -50%);
+}
+.xy-post-launch-orbit span:nth-child(2) {
+    top: 13%;
+    left: 52%;
+    width: 5px;
+    height: 5px;
+    background: #e5c38e;
+    box-shadow: 0 0 10px rgba(229, 195, 142, .7);
+}
+.xy-post-launch-orbit span:nth-child(3) {
+    top: 75%;
+    left: 13%;
+    width: 4px;
+    height: 4px;
+    background: #c9baff;
+    border-color: #c9baff;
+    box-shadow: 0 0 10px rgba(201, 186, 255, .7);
 }
 .xy-post-launch-bottom {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: stretch;
     justify-content: stretch;
-    width: 100%;
+    width: min(100%, 440px);
 }
 .xy-post-launch-note {
     display: inline-flex;
@@ -321,37 +400,113 @@ body[data-page="main"].xy-post-guide-open { overflow: hidden; }
     background: var(--xy-post-gold);
     box-shadow: 0 0 9px rgba(229, 195, 142, .7);
 }
+
+/* 星門啟動鍵：以入口徽記取代普通星星字元與制式圓形箭頭。 */
 .xy-post-start-button {
     position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 16px;
     width: 100%;
     min-width: 0;
-    min-height: 48px;
-    padding: 0 15px 0 21px;
-    border: 1px solid rgba(235, 214, 176, .72);
-    border-radius: 16px;
-    color: #fff7e9;
-    background: linear-gradient(115deg, rgba(168, 119, 72, .78), rgba(100, 83, 113, .74));
-    box-shadow: 0 10px 28px rgba(0, 0, 0, .16), inset 0 1px rgba(255,255,255,.2);
-    font-size: clamp(18px, 1.55vw, 22px);
-    font-weight: 650;
-    letter-spacing: .16em;
+    min-height: 68px;
+    padding: 0 62px 0 68px;
+    overflow: hidden;
+    border: 1px solid rgba(203, 213, 215, .34);
+    border-radius: 12px;
+    color: #f5f4ee;
+    background:
+        linear-gradient(90deg, rgba(168, 232, 240, .075), transparent 34%),
+        linear-gradient(110deg, rgba(24, 42, 60, .91), rgba(30, 36, 55, .9) 68%, rgba(51, 47, 58, .88));
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, .2),
+        inset 0 1px 0 rgba(255, 255, 255, .12),
+        inset 0 0 24px rgba(168, 232, 240, .035);
+    text-align: left;
     cursor: pointer;
-    transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.xy-post-start-button::before {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: 50%;
+    z-index: 1;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(168, 232, 240, .6);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, rgba(229, 195, 142, .9) 0 2px, rgba(168, 232, 240, .18) 3px, transparent 9px),
+        conic-gradient(from 25deg, transparent 0 14%, rgba(168, 232, 240, .72) 17%, transparent 21% 54%, rgba(229, 195, 142, .65) 58%, transparent 63% 100%);
+    box-shadow: 0 0 15px rgba(168, 232, 240, .16), inset 0 0 10px rgba(168, 232, 240, .12);
+    transform: translateY(-50%);
+    transition: transform .45s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.xy-post-start-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(105deg, transparent 18%, rgba(255, 255, 255, .09) 48%, rgba(168, 232, 240, .11) 54%, transparent 82%);
+    transform: translateX(-115%);
+    transition: transform .75s cubic-bezier(.2, .7, .2, 1);
+    pointer-events: none;
+}
+.xy-post-start-button > span {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #f7f3e9;
+    font-size: clamp(19px, 1.55vw, 22px);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: .2em;
+}
+.xy-post-start-button > span::after {
+    content: "START YOUR JOURNEY";
+    color: rgba(168, 214, 221, .72);
+    font: 600 8px/1.2 "Segoe UI", sans-serif;
+    letter-spacing: .22em;
+}
+.xy-post-start-button > b {
+    position: absolute;
+    top: 50%;
+    right: 22px;
+    z-index: 1;
+    color: rgba(229, 218, 194, .9);
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1;
+    transform: translateY(-50%);
+    transition: transform .25s ease, color .25s ease;
 }
 .xy-post-start-button:hover {
     transform: translateY(-2px);
-    filter: brightness(1.14);
-    box-shadow: 0 13px 30px rgba(0, 0, 0, .24), 0 0 20px rgba(229, 195, 142, .12);
+    border-color: rgba(168, 232, 240, .68);
+    background:
+        linear-gradient(90deg, rgba(168, 232, 240, .12), transparent 38%),
+        linear-gradient(110deg, rgba(29, 54, 72, .96), rgba(37, 43, 63, .95) 68%, rgba(65, 54, 62, .93));
+    box-shadow: 0 15px 34px rgba(0, 0, 0, .25), 0 0 22px rgba(168, 232, 240, .1), inset 0 1px 0 rgba(255, 255, 255, .16);
 }
-.xy-post-start-button b {
-    position: absolute;
-    right: clamp(18px, 2vw, 28px);
-    color: #f3dfbd;
-    font-size: 25px;
-    font-weight: 400;
+.xy-post-start-button:hover::before {
+    border-color: rgba(229, 195, 142, .9);
+    box-shadow: 0 0 20px rgba(168, 232, 240, .3), inset 0 0 13px rgba(168, 232, 240, .2);
+    transform: translateY(-50%) rotate(90deg);
+}
+.xy-post-start-button:hover::after { transform: translateX(115%); }
+.xy-post-start-button:hover > b {
+    color: #fff0d1;
+    transform: translate(4px, -50%);
+}
+.xy-post-start-button:active { transform: translateY(0) scale(.99); }
+.xy-post-start-button:focus-visible {
+    outline: 2px solid #a8e8f0;
+    outline-offset: 4px;
 }
 .xy-post-launch-feedback {
     min-height: 0;
@@ -364,7 +519,7 @@ body[data-page="main"].xy-post-guide-open { overflow: hidden; }
 .xy-post-card--intel {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     padding: clamp(22px, 2.2vw, 32px) clamp(22px, 2.4vw, 36px);
     animation-delay: .25s;
     background:
@@ -408,29 +563,6 @@ body[data-page="main"].xy-post-guide-open { overflow: hidden; }
     font-size: clamp(13px, 1.08vw, 15px);
     line-height: 1.85;
     letter-spacing: .04em;
-}
-.xy-post-world-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    align-self: stretch;
-    gap: 24px;
-    width: 100%;
-    min-height: 38px;
-    padding: 0 16px;
-    border: 1px solid rgba(168, 232, 240, .25);
-    border-radius: 10px;
-    color: var(--xy-post-ice);
-    background: rgba(120, 174, 231, .07);
-    text-decoration: none;
-    font-size: 12px;
-    letter-spacing: .05em;
-    transition: background .2s ease, border-color .2s ease, transform .2s ease;
-}
-.xy-post-world-link:hover {
-    transform: translateY(-2px);
-    border-color: rgba(168, 232, 240, .58);
-    background: rgba(120, 174, 231, .14);
 }
 .xy-post-guide :focus-visible {
     outline: 2px solid #b8f1f5;
@@ -478,20 +610,443 @@ body[data-page="main"].xy-post-guide-open { overflow: hidden; }
     .xy-post-update-mark { width: 32px; height: 32px; border-radius: 10px; }
     .xy-post-card-foot { font-size: 8px; }
     .xy-post-launch-bottom { align-items: stretch; }
-    .xy-post-start-button { width: 100%; min-height: 62px; }
+    .xy-post-start-button {
+        min-height: 60px;
+        padding-left: 48px;
+        padding-right: 62px;
+        border-radius: 12px;
+    }
+    .xy-post-start-button::before { left: 18px; }
+    .xy-post-start-button > b {
+        right: 14px;
+        width: 32px;
+        height: 32px;
+    }
 }
 @media (prefers-reduced-motion: reduce) {
     .xy-post-guide,
     .xy-post-card,
     .xy-post-guide button,
-    .xy-post-guide a {
+    .xy-post-guide a,
+    .xy-post-start-button,
+    .xy-post-start-button::before,
+    .xy-post-start-button::after,
+    .xy-post-start-button > b {
         animation: none !important;
         transition: none !important;
     }
 }
 
 
-/* 星遇入口：三顆原有 CSS 星球緩慢移動，按鈕文字保持正中央。 */
+/* ============================================================
+   星遇・星門入口 V2
+   移除啟程卡片外框與標題，保留原本 xy-post-start 事件節點。
+   ============================================================ */
+.xy-post-card--launch {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    animation-delay: .16s;
+}
+.xy-post-card--launch::before { display: none; }
+.xy-post-card--launch > .xy-post-kicker,
+.xy-post-card--launch > h2,
+.xy-post-card--launch > .xy-post-launch-copy { display: none !important; }
+
+/* 以現有天空素材形成星門的內部雲層，不另造不相干的圖像風格。 */
+.xy-post-launch-orbit {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    right: auto;
+    z-index: 0;
+    width: clamp(230px, 23vw, 310px);
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 50%;
+    opacity: 1;
+    overflow: visible;
+    background:
+        radial-gradient(circle, rgba(11, 30, 63, .06) 0 37%, rgba(12, 34, 67, .18) 57%, transparent 72%);
+    -webkit-mask-image: radial-gradient(circle, #000 0 47%, rgba(0,0,0,.88) 58%, transparent 75%);
+    mask-image: radial-gradient(circle, #000 0 47%, rgba(0,0,0,.88) 58%, transparent 75%);
+    filter: saturate(1.12) drop-shadow(0 0 24px rgba(124, 207, 242, .22));
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.xy-post-launch-orbit::before,
+.xy-post-launch-orbit::after {
+    content: "";
+    position: absolute;
+    inset: -8%;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background:
+        conic-gradient(from 20deg,
+            transparent 0deg 28deg,
+            rgba(168, 232, 240, .08) 42deg,
+            rgba(168, 232, 240, .9) 58deg,
+            rgba(201, 186, 255, .55) 72deg,
+            transparent 91deg 156deg,
+            rgba(229, 195, 142, .78) 178deg,
+            transparent 198deg 278deg,
+            rgba(168, 232, 240, .62) 302deg,
+            transparent 322deg 360deg) border-box;
+    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: xyGateOrbit 18s linear infinite;
+}
+.xy-post-launch-orbit::after {
+    inset: 4%;
+    border-width: 1px;
+    background: conic-gradient(from 210deg,
+        transparent 0deg 48deg,
+        rgba(229, 195, 142, .72) 72deg,
+        transparent 96deg 188deg,
+        rgba(168, 232, 240, .76) 214deg,
+        transparent 246deg 360deg) border-box;
+    opacity: .72;
+    animation: xyGateOrbitReverse 27s linear infinite;
+}
+.xy-post-launch-orbit span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: block;
+    width: 5px;
+    height: 5px;
+    border: 0;
+    border-radius: 50%;
+    background: #e9fbff;
+    box-shadow: 0 0 8px 2px rgba(168, 232, 240, .78), 0 0 22px rgba(168, 232, 240, .38);
+    transform: translate(-50%, -50%);
+}
+.xy-post-launch-orbit span:nth-child(1) {
+    animation: xyGateParticleOne 8s linear infinite;
+}
+.xy-post-launch-orbit span:nth-child(2) {
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    background: #ffe6b5;
+    box-shadow: 0 0 10px 3px rgba(229, 195, 142, .7), 0 0 24px rgba(229, 195, 142, .28);
+    animation: xyGateParticleTwo 11s linear infinite;
+}
+.xy-post-launch-orbit span:nth-child(3) {
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: #d9d0ff;
+    box-shadow: 0 0 9px 2px rgba(201, 186, 255, .72);
+    animation: xyGateParticleThree 13s linear infinite;
+}
+
+.xy-post-launch-bottom {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: auto;
+    transform: translate(-50%, -50%);
+}
+.xy-post-start-button {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: clamp(126px, 12vw, 164px);
+    aspect-ratio: 1;
+    min-height: 0;
+    padding: 18px;
+    overflow: visible;
+    border: 0;
+    border-radius: 50%;
+    color: #fffaf0;
+    background:
+        radial-gradient(circle at 50% 44%, rgba(218, 248, 255, .98) 0 1.5%, rgba(131, 213, 244, .82) 3%, rgba(70, 137, 202, .58) 13%, rgba(42, 73, 127, .42) 31%, rgba(29, 39, 83, .16) 56%, transparent 72%);
+    box-shadow: none;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .45s cubic-bezier(.2,.75,.2,1), filter .45s ease;
+    animation: xyGateCorePulse 4.8s ease-in-out infinite;
+}
+.xy-post-start-button::before {
+    content: "";
+    position: absolute;
+    inset: 7%;
+    z-index: -1;
+    border: 1px solid rgba(205, 241, 255, .64);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, rgba(195, 239, 255, .12), rgba(49, 89, 151, .12) 56%, transparent 70%);
+    box-shadow:
+        0 0 18px rgba(143, 222, 255, .28),
+        inset 0 0 24px rgba(168, 232, 240, .2);
+    animation: xyGateInnerRing 7s ease-in-out infinite;
+}
+.xy-post-start-button::after {
+    content: "";
+    position: absolute;
+    inset: -13%;
+    z-index: -2;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(112, 201, 255, .2), rgba(144, 164, 255, .09) 44%, transparent 70%);
+    filter: blur(9px);
+    opacity: .8;
+    animation: xyGateAura 4.8s ease-in-out infinite;
+    pointer-events: none;
+}
+.xy-post-start-button > span {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #fffdf6;
+    font-size: clamp(20px, 1.8vw, 25px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: .16em;
+    text-shadow: 0 2px 12px rgba(9, 28, 66, .72), 0 0 18px rgba(168, 232, 240, .52);
+    white-space: nowrap;
+}
+.xy-post-start-button > span::after {
+    content: "ENTER THE WORLD";
+    color: rgba(224, 245, 255, .84);
+    font: 600 8px/1.2 "Segoe UI", sans-serif;
+    letter-spacing: .22em;
+    text-shadow: 0 1px 8px rgba(9, 28, 66, .8);
+}
+.xy-post-start-button > b { display: none !important; }
+.xy-post-start-button:hover {
+    transform: scale(1.075);
+    filter: brightness(1.16) saturate(1.08);
+    background:
+        radial-gradient(circle at 50% 44%, rgba(239, 252, 255, 1) 0 1.5%, rgba(160, 231, 255, .94) 4%, rgba(92, 171, 230, .7) 16%, rgba(64, 97, 170, .5) 36%, rgba(29, 39, 83, .12) 62%, transparent 74%);
+}
+.xy-post-start-button:hover::before {
+    border-color: rgba(255, 238, 199, .94);
+    box-shadow: 0 0 28px rgba(168, 232, 240, .48), inset 0 0 34px rgba(168, 232, 240, .28);
+    transform: rotate(32deg) scale(1.04);
+}
+.xy-post-start-button:hover::after { opacity: 1; filter: blur(13px); }
+.xy-post-start-button:active { transform: scale(1.015); }
+.xy-post-start-button:focus-visible {
+    outline: 2px solid #d9f5ff;
+    outline-offset: 9px;
+}
+
+@keyframes xyGateOrbit { to { transform: rotate(360deg); } }
+@keyframes xyGateOrbitReverse { to { transform: rotate(-360deg); } }
+@keyframes xyGateParticleOne {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(146px) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg) translateX(146px) rotate(-360deg); }
+}
+@keyframes xyGateParticleTwo {
+    from { transform: translate(-50%, -50%) rotate(120deg) translateX(119px) rotate(-120deg); }
+    to { transform: translate(-50%, -50%) rotate(480deg) translateX(119px) rotate(-480deg); }
+}
+@keyframes xyGateParticleThree {
+    from { transform: translate(-50%, -50%) rotate(250deg) translateX(132px) rotate(-250deg); }
+    to { transform: translate(-50%, -50%) rotate(-110deg) translateX(132px) rotate(110deg); }
+}
+@keyframes xyGateCorePulse {
+    0%, 100% { filter: brightness(.96); }
+    50% { filter: brightness(1.1); }
+}
+@keyframes xyGateInnerRing {
+    0%, 100% { transform: scale(.97) rotate(0deg); opacity: .72; }
+    50% { transform: scale(1.035) rotate(18deg); opacity: 1; }
+}
+@keyframes xyGateAura {
+    0%, 100% { transform: scale(.92); opacity: .55; }
+    50% { transform: scale(1.12); opacity: .95; }
+}
+
+@media (max-width: 860px) {
+    .xy-post-card--launch {
+        min-height: 290px;
+        padding: 0;
+    }
+    .xy-post-launch-orbit,
+    .xy-post-launch-bottom { top: 48%; }
+    .xy-post-launch-orbit { width: clamp(220px, 56vw, 290px); }
+    .xy-post-start-button { width: clamp(128px, 34vw, 158px); }
+    .xy-post-launch-orbit span:nth-child(1) { animation-name: xyGateParticleMobileOne; }
+    .xy-post-launch-orbit span:nth-child(2) { animation-name: xyGateParticleMobileTwo; }
+    .xy-post-launch-orbit span:nth-child(3) { animation-name: xyGateParticleMobileThree; }
+}
+@keyframes xyGateParticleMobileOne {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(126px) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg) translateX(126px) rotate(-360deg); }
+}
+@keyframes xyGateParticleMobileTwo {
+    from { transform: translate(-50%, -50%) rotate(120deg) translateX(104px) rotate(-120deg); }
+    to { transform: translate(-50%, -50%) rotate(480deg) translateX(104px) rotate(-480deg); }
+}
+@keyframes xyGateParticleMobileThree {
+    from { transform: translate(-50%, -50%) rotate(250deg) translateX(114px) rotate(-250deg); }
+    to { transform: translate(-50%, -50%) rotate(-110deg) translateX(114px) rotate(110deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .xy-post-launch-orbit::before,
+    .xy-post-launch-orbit::after,
+    .xy-post-launch-orbit span,
+    .xy-post-start-button,
+    .xy-post-start-button::before,
+    .xy-post-start-button::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ============================================================
+   V2 範圍擴張修正
+   保留 V2 原有光暈、雙層軌道與三顆粒子，只擴大特效畫布。
+   不新增星點、雷達、掃描線或其他視覺元素。
+   ============================================================ */
+.xy-post-launch-orbit {
+    top: 47%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at center,
+            rgba(11, 30, 63, .06) 0 37%,
+            rgba(12, 34, 67, .18) 57%,
+            transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse at center,
+        #000 0 47%,
+        rgba(0,0,0,.88) 58%,
+        transparent 75%);
+    mask-image: radial-gradient(ellipse at center,
+        #000 0 47%,
+        rgba(0,0,0,.88) 58%,
+        transparent 75%);
+}
+
+/* 原本的雙層旋轉軌道自然隨畫布放大成橢圓，動畫與配色不變。 */
+.xy-post-launch-orbit::before,
+.xy-post-launch-orbit::after {
+    border-radius: 50%;
+}
+
+/* 原本三顆粒子沿著放大的橢圓軌道運行，不增加粒子數量。 */
+.xy-post-launch-orbit span {
+    top: 0;
+    left: 0;
+    offset-anchor: center;
+    offset-rotate: 0deg;
+    offset-path: ellipse(43% 42% at 50% 50%);
+}
+.xy-post-launch-orbit span:nth-child(1) {
+    animation: xyGateWideParticleOne 8s linear infinite;
+}
+.xy-post-launch-orbit span:nth-child(2) {
+    animation: xyGateWideParticleTwo 11s linear infinite;
+}
+.xy-post-launch-orbit span:nth-child(3) {
+    animation: xyGateWideParticleThree 13s linear infinite;
+}
+@keyframes xyGateWideParticleOne {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+}
+@keyframes xyGateWideParticleTwo {
+    from { offset-distance: 34%; }
+    to { offset-distance: 134%; }
+}
+@keyframes xyGateWideParticleThree {
+    from { offset-distance: 69%; }
+    to { offset-distance: 169%; }
+}
+
+@media (max-width: 860px) {
+    .xy-post-launch-orbit {
+        top: 48%;
+        width: 100%;
+        height: 100%;
+    }
+    .xy-post-launch-orbit span:nth-child(1) {
+        animation-name: xyGateWideParticleOne;
+    }
+    .xy-post-launch-orbit span:nth-child(2) {
+        animation-name: xyGateWideParticleTwo;
+    }
+    .xy-post-launch-orbit span:nth-child(3) {
+        animation-name: xyGateWideParticleThree;
+    }
+}
+
+
+/* 開始入口文字置中與點擊後狀態文字 */
+.xy-post-start-button {
+    text-align: center;
+}
+.xy-post-start-button > span {
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    letter-spacing: .12em;
+    white-space: nowrap;
+}
+.xy-post-start-button.is-starting > span::after,
+.xy-post-start-button.is-ready > span::after {
+    content: none !important;
+    display: none !important;
+}
+.xy-post-start-button.is-starting,
+.xy-post-start-button.is-ready {
+    cursor: default;
+}
+.xy-post-start-button:disabled {
+    opacity: 1;
+    cursor: default;
+}
+.xy-post-start-button.is-starting > span {
+    font-size: clamp(14px, 1.25vw, 18px);
+    letter-spacing: .075em;
+}
+.xy-post-start-button.is-ready > span {
+    font-size: clamp(16px, 1.35vw, 19px);
+    letter-spacing: .1em;
+}
+.xy-post-start-feedback {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + clamp(88px, 9vw, 124px));
+    z-index: 5;
+    width: min(90%, 360px);
+    transform: translateX(-50%);
+    text-align: center;
+    color: rgba(224, 245, 255, .9);
+    font-size: 12px;
+    letter-spacing: .12em;
+}
+
+
+/* 三顆既有 CSS 星球：沿放大的橢圓軌跡緩慢運行。 */
 .xy-post-launch-orbit span {
     top: 0 !important;
     left: 0 !important;
@@ -501,88 +1056,308 @@ body[data-page="main"].xy-post-guide-open { overflow: hidden; }
     offset-path: ellipse(45% 43% at 50% 50%);
     will-change: offset-distance;
 }
-.xy-post-launch-orbit span:nth-child(1) { animation: xyGateParticleOne 30s linear infinite !important; }
-.xy-post-launch-orbit span:nth-child(2) { animation: xyGateParticleTwo 38s linear infinite !important; }
-.xy-post-launch-orbit span:nth-child(3) { animation: xyGateParticleThree 46s linear infinite !important; }
-@keyframes xyGateParticleOne { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-@keyframes xyGateParticleTwo { from { offset-distance: 34%; } to { offset-distance: 134%; } }
-@keyframes xyGateParticleThree { from { offset-distance: 69%; } to { offset-distance: 169%; } }
+.xy-post-launch-orbit span:nth-child(1) {
+    animation: xyGateWideParticleOne 30s linear infinite !important;
+}
+.xy-post-launch-orbit span:nth-child(2) {
+    animation: xyGateWideParticleTwo 38s linear infinite !important;
+}
+.xy-post-launch-orbit span:nth-child(3) {
+    animation: xyGateWideParticleThree 46s linear infinite !important;
+}
+@keyframes xyGateWideParticleOne {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+}
+@keyframes xyGateWideParticleTwo {
+    from { offset-distance: 34%; }
+    to { offset-distance: 134%; }
+}
+@keyframes xyGateWideParticleThree {
+    from { offset-distance: 69%; }
+    to { offset-distance: 169%; }
+}
 
-.xy-post-launch-bottom { display: flex !important; justify-content: center !important; align-items: center !important; }
+/* 按鈕與三段狀態文字全部以同一中心線置中。 */
 .xy-post-start-button {
-    display: flex !important; align-items: center !important; justify-content: center !important;
-    text-align: center !important; min-width: 164px;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
 }
-.xy-post-start-button .xy-post-start-label {
-    display: block; width: 100%; margin: 0; text-align: center !important;
-    white-space: nowrap; letter-spacing: .14em; line-height: 1.35;
+.xy-post-start-button > .xy-post-start-label {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+    text-align: center !important;
+    white-space: nowrap;
+    line-height: 1.35;
+    letter-spacing: .12em;
 }
-.xy-post-start-button:disabled { cursor: default; opacity: .82; }
+.xy-post-start-button > .xy-post-start-label::after {
+    content: none !important;
+    display: none !important;
+}
+.xy-post-start-button > b {
+    display: none !important;
+}
+.xy-post-start-feedback {
+    text-align: center !important;
+}
+.xy-post-start-button.is-starting > .xy-post-start-label {
+    font-size: clamp(14px, 1.25vw, 18px);
+    letter-spacing: .08em;
+}
+.xy-post-start-button.is-ready > .xy-post-start-label {
+    font-size: clamp(15px, 1.3vw, 19px);
+    letter-spacing: .1em;
+}
+@media (prefers-reduced-motion: reduce) {
+    .xy-post-launch-orbit span {
+        animation: none !important;
+    }
+}
 
+
+/* 最終對齊：按鈕中心固定在星門中心，不再受文字寬度或狀態切換影響。 */
+.xy-post-card--launch {
+    position: relative;
+}
+.xy-post-card--launch .xy-post-launch-bottom {
+    position: absolute !important;
+    top: 47% !important;
+    left: 50% !important;
+    width: 164px !important;
+    height: 164px !important;
+    display: grid !important;
+    place-items: center !important;
+    transform: translate(-50%, -50%) !important;
+}
+.xy-post-card--launch #xy-post-start {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    transform: none;
+}
+.xy-post-card--launch #xy-post-start .xy-post-start-label {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
+    letter-spacing: .14em !important;
+}
+.xy-post-card--launch #xy-post-start .xy-post-start-label::after {
+    content: none !important;
+    display: none !important;
+}
+.xy-post-card--launch #xy-post-start-feedback {
+    position: absolute !important;
+    top: calc(47% + 104px) !important;
+    left: 50% !important;
+    z-index: 8 !important;
+    width: min(90%, 360px) !important;
+    min-height: 22px !important;
+    margin: 0 !important;
+    padding: 6px 12px !important;
+    transform: translateX(-50%) !important;
+    color: #fff4d8 !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    letter-spacing: .08em !important;
+    text-align: center !important;
+    text-shadow: 0 1px 10px rgba(5, 16, 38, .95) !important;
+    pointer-events: none !important;
+}
+.xy-post-card--launch #xy-post-start-feedback:empty {
+    display: none !important;
+}
+.xy-post-card--launch #xy-post-start-feedback:not(:empty) {
+    display: block !important;
+}
+@media (max-width: 860px) {
+    .xy-post-card--launch .xy-post-launch-bottom {
+        top: 48% !important;
+        width: 148px !important;
+        height: 148px !important;
+    }
+    .xy-post-card--launch #xy-post-start-feedback {
+        top: calc(48% + 96px) !important;
+        font-size: 12px !important;
+    }
+}
+
+
+/* 固定式 × / + 開關：同一顆按鈕控制 POP UP 開啟與收合。 */
 .xy-post-guide-toggle {
-    position: fixed; top: 22px; right: 24px; z-index: 10050;
-    width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
-    border: 1px solid rgba(210,235,255,.42); border-radius: 50%;
-    color: rgba(241,249,255,.96); background: rgba(13,28,55,.48);
-    box-shadow: 0 4px 22px rgba(0,0,0,.2), inset 0 0 14px rgba(185,225,255,.08);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    cursor: pointer; transition: background .28s ease, border-color .28s ease, box-shadow .28s ease;
+    position: fixed;
+    top: 22px;
+    right: 24px;
+    z-index: 10050;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(210, 235, 255, .42);
+    border-radius: 50%;
+    color: rgba(241, 249, 255, .96);
+    background: rgba(13, 28, 55, .48);
+    box-shadow: 0 4px 22px rgba(0, 0, 0, .2), inset 0 0 14px rgba(185, 225, 255, .08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: background .28s ease, border-color .28s ease, box-shadow .28s ease, transform .35s ease;
 }
 .xy-post-guide-toggle:hover {
-    background: rgba(67,103,145,.62); border-color: rgba(224,244,255,.8);
-    box-shadow: 0 0 24px rgba(155,211,255,.28), inset 0 0 16px rgba(185,225,255,.14);
+    background: rgba(67, 103, 145, .62);
+    border-color: rgba(224, 244, 255, .8);
+    box-shadow: 0 0 24px rgba(155, 211, 255, .28), inset 0 0 16px rgba(185, 225, 255, .14);
 }
-.xy-post-guide-toggle:focus-visible { outline: 2px solid rgba(220,242,255,.95); outline-offset: 4px; }
+.xy-post-guide-toggle:focus-visible {
+    outline: 2px solid rgba(220, 242, 255, .95);
+    outline-offset: 4px;
+}
 .xy-post-guide-toggle-icon {
-    display: block; font: 300 32px/1 Arial,sans-serif;
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1;
+    transform: rotate(0deg);
     transition: transform .35s cubic-bezier(.2,.8,.2,1);
 }
-.xy-post-guide-toggle[aria-expanded="true"] .xy-post-guide-toggle-icon { transform: rotate(45deg); }
+.xy-post-guide-toggle[aria-expanded="true"] .xy-post-guide-toggle-icon {
+    transform: rotate(45deg);
+}
+.xy-post-guide-toggle[aria-expanded="false"] .xy-post-guide-toggle-icon {
+    transform: rotate(0deg);
+}
 @media (max-width: 860px) {
-    .xy-post-guide-toggle { top: 14px; right: 14px; width: 40px; height: 40px; }
+    .xy-post-guide-toggle {
+        top: 14px;
+        right: 14px;
+        width: 40px;
+        height: 40px;
+    }
     .xy-post-guide-toggle-icon { font-size: 29px; }
 }
 
-/* 港口情報：最多三行，逐字輸入，每十秒新增一條。 */
+
+
+
+/* 港口情報 V2：三行逐字情報流，不增加卡片或外框。 */
 .xy-post-intel-feed {
-    display: grid !important; grid-template-columns: 2px minmax(0,1fr) !important;
-    column-gap: 14px !important; align-items: stretch !important; width: 100%;
-    min-height: 118px; margin: 16px 0; overflow: hidden;
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
 }
-.xy-post-intel-feed > .xy-post-intel-line { grid-column: 1; grid-row: 1; min-height: 100%; }
 .xy-post-intel-list {
-    grid-column: 2; grid-row: 1; display: flex !important; flex-direction: column !important;
-    align-items: stretch; gap: 9px !important; min-width: 0; width: 100%; min-height: 100%;
-    margin: 0; padding: 0; list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 .xy-post-intel-item {
-    display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: baseline;
-    column-gap: 10px; flex: 0 0 auto; width: 100%; min-height: 26px; box-sizing: border-box;
-    opacity: 1; transform: translateY(0);
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 10px;
+    min-width: 0;
+    opacity: 1;
+    transform: translateY(0);
     transition: opacity 420ms ease, transform 450ms cubic-bezier(.2,.75,.25,1);
 }
-.xy-post-intel-item.is-entering { opacity: 0; transform: translateY(14px); }
-.xy-post-intel-item.is-leaving { opacity: 0; transform: translateY(-16px); }
+.xy-post-intel-item.is-entering {
+    opacity: 0;
+    transform: translateY(14px);
+}
+.xy-post-intel-item.is-leaving {
+    opacity: 0;
+    transform: translateY(-16px);
+}
 .xy-post-intel-item .xy-post-intel-category {
-    white-space: nowrap; align-self: start; margin-top: .18em;
-    color: rgba(168,232,240,.9); font: 600 9px/1.35 "Segoe UI",sans-serif; letter-spacing: .16em;
+    white-space: nowrap;
+    align-self: start;
+    margin-top: .18em;
 }
 .xy-post-intel-item p {
-    display: block; min-width: 0; min-height: 1.65em; margin: 0;
-    color: rgba(232,239,249,.86); font-size: clamp(13px,1.08vw,15px);
-    line-height: 1.65; overflow-wrap: anywhere;
+    min-width: 0;
+    margin: 0;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
 }
 .xy-post-intel-item.is-typing p::after {
-    content: "▋"; display: inline-block; margin-left: 2px;
-    opacity: .8; animation: xyIntelCaretBlink .8s steps(1,end) infinite;
+    content: "▋";
+    display: inline-block;
+    margin-left: 2px;
+    opacity: .8;
+    animation: xyIntelCaretBlink .8s steps(1, end) infinite;
 }
-@keyframes xyIntelCaretBlink { 50% { opacity: 0; } }
+@keyframes xyIntelCaretBlink {
+    50% { opacity: 0; }
+}
 @media (max-width: 640px) {
-    .xy-post-intel-list { gap: 7px !important; }
+    .xy-post-intel-list { gap: 7px; }
     .xy-post-intel-item { column-gap: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .xy-post-intel-item { transition: none !important; }
     .xy-post-intel-item.is-typing p::after { animation: none; }
-    .xy-post-launch-orbit span { animation: none !important; }
+}
+
+
+/* V2.1 修正：情報容器沿用原本雙欄結構，並明確呈現三行堆疊。 */
+.xy-post-intel-feed {
+    display: grid !important;
+    grid-template-columns: 2px minmax(0, 1fr) !important;
+    column-gap: 14px !important;
+    align-items: stretch !important;
+    width: 100%;
+    min-height: 118px;
+    margin: 16px 0;
+    overflow: hidden;
+}
+.xy-post-intel-feed > .xy-post-intel-line {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 100%;
+}
+.xy-post-intel-list {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
+    gap: 9px !important;
+    min-width: 0;
+    width: 100%;
+    min-height: 100%;
+}
+.xy-post-intel-item {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 26px;
+    box-sizing: border-box;
+}
+.xy-post-intel-item p {
+    display: block;
+    min-height: 1.65em;
+    color: rgba(232, 239, 249, .86);
+    font-size: clamp(13px, 1.08vw, 15px);
 }

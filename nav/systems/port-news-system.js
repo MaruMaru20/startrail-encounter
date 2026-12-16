@@ -1,11 +1,11 @@
-/* Startrail Port Bulletin V2.4: one initial row, then one new row every 10 seconds. */
+/* Startrail Port Bulletin V2.5: 開頭一條打完接下一條，滿三條後每 10 秒換一條。 */
 (() => {
  'use strict';
  const entries = Array.isArray(window.STARTRAIL_PORT_NEWS) ? [...window.STARTRAIL_PORT_NEWS] : [];
  const list = document.getElementById('xy-post-intel-list');
  const popup = document.getElementById('xy-post-guide');
  if (!entries.length || !list || !popup) return;
- const MAX=3, INTERVAL=10000, TYPE_MS=45, LEAVE_MS=460, KEY='startrail-port-bulletin-v3';
+ const MAX=3, INTERVAL=10000, TYPE_MS=45, LEAVE_MS=460, CHAIN_MS=500, KEY='startrail-port-bulletin-v3';
  let queueIndex=0, rows=[], open=false, updateTimer=null, typingTimer=null, typing=null;
  let nextAt=0, remaining=INTERVAL, initialized=false;
 
@@ -23,7 +23,7 @@
  function typeStep() {
   if(!open||!typing) return;
   const r=typing; r.typed=Math.min(r.typed+1,r.entry.content.length); r.p.textContent=r.entry.content.slice(0,r.typed);
-  if(r.typed>=r.entry.content.length) { r.complete=true; r.li.classList.remove('is-typing'); typing=null; save(); return; }
+  if(r.typed>=r.entry.content.length) { r.complete=true; r.li.classList.remove('is-typing'); typing=null; save(); if(rows.length<MAX) schedule(CHAIN_MS); return; }
   typingTimer=setTimeout(typeStep,TYPE_MS);
  }
  function beginTyping(row) { if(typing&&typing!==row) { typing.complete=true; typing.li.classList.remove('is-typing'); } typing=row; if(open) typeStep(); }
@@ -40,7 +40,7 @@
  function pause() {
   if(!open)return; remaining=Math.max(0,nextAt-Date.now()); open=false; clearTimers(); save();
  }
- function resume() { if(open)return; open=true; if(typing&&!typing.complete) typeStep(); schedule(remaining); }
+ function resume() { if(open)return; open=true; const busy=typing&&!typing.complete; if(busy) typeStep(); if(rows.length>=MAX) schedule(remaining); else if(!busy) schedule(CHAIN_MS); }
  function restore() {
   const state=load();
   if(state&&Array.isArray(state.rows)) {
