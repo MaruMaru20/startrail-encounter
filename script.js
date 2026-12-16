@@ -256,11 +256,7 @@
       if (entering) return;
       entering = true;
       enterButton.disabled = true;
-      // 外層 shell 持有唯一的 Audio；在這次點擊（使用者手勢）中開始背景音樂。
-      // 用 postMessage，本機 file:// 開啟時也能運作。
-      if (window.parent !== window) {
-        window.parent.postMessage({ type: 'xingyu:audio', action: 'start-bgm', restart: true }, '*');
-      }
+      // 不自動播放音樂：訪客想聽時再從 NAV「原聲帶」打開播放器自行播放。
       page?.classList.add('is-warping');
       if (status) status.textContent = '正在穿越星空，前往星遇的世界';
       if (!reducedMotion.matches) beginWarp();

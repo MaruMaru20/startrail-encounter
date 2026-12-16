@@ -1,8 +1,8 @@
 /* 星遇｜全站唯一音樂核心（外層 iframe shell）
  * - 只有這一頁擁有 <audio>，內頁換頁不會中斷音樂。
  * - 內頁一律用 postMessage 溝通（本機 file:// 開啟時，跨 frame 直接存取會被瀏覽器擋下）。
- * - 進站時播放器為關閉（連 ♫ 圖示都隱藏），只播背景音樂；
- *   點 NAV「原聲帶」後才顯示 ♫ 圖示（位於 NAV BAR 下方）並展開面板。
+ * - 不自動播放；進站時播放器關閉（連 ♫ 圖示都隱藏）。
+ *   點 NAV「原聲帶」後才顯示 ♫ 圖示（位於 NAV BAR 下方）並展開面板，由訪客自行按播放。
  */
 (() => {
   'use strict';
@@ -197,7 +197,6 @@
   if (requested && ALLOWED_PAGES.includes(requested)) {
     frame.src = requested + location.hash;
     history.replaceState(null, '', location.pathname);
-    wantPlaying = true;          // 背景音樂：等第一次點擊時開始
   }
 
   /* ---------- 還原上次狀態（不自動播放） ---------- */
