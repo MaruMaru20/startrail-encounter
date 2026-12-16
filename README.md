@@ -27,13 +27,14 @@ index.html          外層 shell：iframe + 全站唯一的音樂播放器
   - 播放器是半透明毛玻璃，可按住 ♫ 或標題列拖曳，雙擊 ♫ 回到預設位置。
   - 直接開 `nav/main.html` 或 `nav/world.html` 會自動改由 `index.html` 載入。
 - **NAV**：`nav/nav.js` 統一產生，主頁與介紹頁共用，不要在各頁重複維護 Header。
-- **2.5D 場景**：頁面實際只載入 `nav/desert-city/homepage.bundle.js`（圖片已內嵌）和 `static-scene.webp`。`nav/desert-city` 裡的其餘檔案是 bundle 的原始碼與素材。
-- **世界地圖**：`nav/world-map.html` 只放程式，圖片放在 `nav/world-map/`。地圖先顯示總覽圖，放大時才載入 3×3 高解析分塊，場景與角色圖在頁面載入完成後於背景預載。`nav/img` 裡同名的圖是較早的原始素材，目前頁面沒有使用。
+- **2.5D 場景**：`nav/desert-city/homepage.bundle.js`（Three.js 與素材已打包在內）加上靜態備援圖 `static-scene.webp`。`vendor/LICENSE` 是 bundle 內 Three.js 的 MIT 授權聲明，需保留。原始碼與素材已移除，需要時可從 git 歷史（`c15fc92` 以前）取回。
+- **世界地圖**：`nav/world-map.html` 只放程式，圖片放在 `nav/world-map/`。地圖先顯示總覽圖，放大時才載入 3×3 高解析分塊，場景與角色圖在頁面載入完成後於背景預載。
   - 2.5D 場景的 `homepage.bundle.js` 則必須維持圖片內嵌：WebGL 貼圖在本機 `file://` 模式下不能讀取一般圖片檔。
 
 ## 更新履歷
 
 ### 2026-12-17
+- 移除網頁沒有使用的原始檔：`nav/desert-city` 的 2.5D 原始碼與素材（8.9MB），以及 `nav/img` 裡世界地圖的舊原始圖 12 張（4.2MB）。可從 git 歷史取回。
 - 世界地圖加速：把 `world-map.html` 內嵌的 46 張圖拆回 `nav/world-map/` 圖片檔，HTML 從 16MB 降到 35KB。
   - 介紹頁地圖顯示時間：本機 0.65 秒 → 0.26 秒；20Mbps 網路 9 秒 → 1.2 秒。
   - 放大分塊恢復「看到哪塊才載入哪塊」；大型動畫（貓貓石、樊亞）在滑到圖釘時才預載。
