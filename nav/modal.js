@@ -1,4 +1,4 @@
-/* XingYu shared modal system | One dialog for support, music and future panels. */
+/* XingYu shared modal system | One dialog for support and future panels (原聲帶改由外層 player-shell.js 管理). */
 (() => {
   'use strict';
   if (window.XingYuModal?.open) return;
@@ -12,19 +12,6 @@
         {label:'TWITTER',url:''}, {label:'TWITCH',url:''},
         {label:'PATREON',url:''}, {label:'TRELLO',url:''},
         {label:'INSTAGRAM',url:''}, {label:'NEOCITIES',url:''}
-      ]
-    },
-    soundtrack: {
-      title: '原聲帶',
-      kind: 'tracks',
-      items: [
-        {label:'Welcome to my world',file:'music/01.Welcome to my world.opus'},
-        {label:'Sup beautiful day',file:'music/02.Sup beautiful day.opus'},
-        {label:'Fight fighters',file:'music/03.Fight fighters.opus'},
-        {label:'Darkness fall',file:'music/04.Darkness fall.opus'},
-        {label:'Last fight',file:'music/05.Last fight.opus'},
-        {label:'Happy pond',file:'music/06.Happy pond.opus'},
-        {label:'Escape from the world',file:'music/00.Escape from the world.opus'}
       ]
     }
   };
@@ -46,33 +33,6 @@
     dialog.querySelector('.xy-modal-close').addEventListener('click', close);
     dialog.addEventListener('click', e => { if(e.target === dialog) close(); });
     dialog.addEventListener('close', () => {dialog.classList.remove('is-visible'); scrim.hidden = true; activePanel=null; lastTrigger?.focus();});
-    body.addEventListener('click', e => {
-      const track = e.target.closest('[data-track]');
-      if (!track) return;
-      const item = panels.soundtrack.items[Number(track.dataset.track)];
-      if(!item) return;
-      const audio = document.getElementById('audioPlayer') || document.getElementById('player');
-      const message = body.querySelector('.xy-modal-message');
-      if (!audio) {
-        message.textContent = '找不到頁面上的音樂播放器。';
-        return;
-      }
-
-      // 更新既有 <source>，保留播放器的音量與顯示狀態。
-      const source = audio.querySelector('source') || audio;
-      const src = new URL(item.file, scriptURL).href;
-      message.textContent = '';
-      if (source.src !== src) {
-        source.src = src;
-        audio.load();
-      }
-      audio.play().catch(error => {
-        if (error.name !== 'AbortError' && activePanel === 'soundtrack' && message.isConnected) {
-          message.textContent = '無法播放這首曲目，請再點一次。';
-        }
-      });
-      body.querySelectorAll('[data-track]').forEach(b=>b.classList.toggle('is-selected',b===track));
-    });
   }
   function open(key, trigger) {
     if(!panels[key]) return;
@@ -92,9 +52,7 @@
     const list=document.createElement('div'); list.className='xy-modal-list';
     panels[key].items?.forEach((item,i)=>{
       let el;
-      if(panels[key].kind==='tracks') {
-        el=document.createElement('button'); el.type='button'; el.dataset.track=String(i);
-      } else if(item.url && /^https?:\/\//i.test(item.url)) {
+      if(item.url && /^https?:\/\//i.test(item.url)) {
         el=document.createElement('a'); el.href=item.url; el.target='_blank';el.rel='noopener noreferrer';
       } else {
         el=document.createElement('span'); el.classList.add('is-unlinked');el.title='尚未設定連結';
